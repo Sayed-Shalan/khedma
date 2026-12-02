@@ -1,0 +1,16 @@
+{
+  "@@locale": "ar",
+  "appTitle": "خدمة",
+  "catalogTitle": "الخدمات الحكومية",
+  "searchHint": "ابحث عن خدمة",
+  "feeLabel": "الرسوم",
+  "processingTimeLabel": "مدة التنفيذ",
+  "requiredDocumentsLabel": "المستندات المطلوبة",
+  "daysCount": "{count, plural, =0 {اليوم} =1 {يوم واحد} =2 {يومان} few {{count} أيام} many {{count} يومًا} other {{count} يوم}}",
+  "@daysCount": { "placeholders": { "count": { "type": "int" } } },
+  "freeOfCharge": "مجانًا",
+  "openServiceHint": "افتح تفاصيل الخدمة",
+  "noResults": "لا توجد خدمات مطابقة",
+  "currencyEgp": "{amount} جنيه",
+  "@currencyEgp": { "placeholders": { "amount": { "type": "String" } } }
+}
