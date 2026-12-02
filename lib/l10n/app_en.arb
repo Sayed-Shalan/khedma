@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "Khedma",
+  "catalogTitle": "Government services",
+  "searchHint": "Search for a service",
+  "feeLabel": "Fee",
+  "processingTimeLabel": "Processing time",
+  "requiredDocumentsLabel": "Required documents",
+  "daysCount": "{count, plural, =0 {today} =1 {one day} other {{count} days}}",
+  "@daysCount": { "placeholders": { "count": { "type": "int" } } },
+  "freeOfCharge": "Free",
+  "openServiceHint": "Open service details",
+  "noResults": "No matching services",
+  "currencyEgp": "EGP {amount}",
+  "@currencyEgp": { "placeholders": { "amount": { "type": "String" } } }
+}
