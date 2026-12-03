@@ -54,4 +54,49 @@ class AppLocalizationsAr extends AppLocalizations {
   String currencyEgp(String amount) {
     return '$amount جنيه';
   }
+
+  @override
+  String get applyNow => 'ابدأ الطلب';
+
+  @override
+  String get fullNameLabel => 'الاسم رباعي';
+
+  @override
+  String get nationalIdLabel => 'الرقم القومي';
+
+  @override
+  String get phoneLabel => 'رقم الموبايل';
+
+  @override
+  String get nextLabel => 'التالي';
+
+  @override
+  String get backLabel => 'رجوع';
+
+  @override
+  String get reviewTitle => 'مراجعة البيانات';
+
+  @override
+  String get submitLabel => 'إرسال الطلب';
+
+  @override
+  String get applicationSubmittedTitle => 'تم استلام طلبك';
+
+  @override
+  String get referenceNumberLabel => 'رقم الطلب';
+
+  @override
+  String get requiredFieldError => 'هذا الحقل مطلوب';
+
+  @override
+  String get nationalIdError => 'الرقم القومي يجب أن يكون 14 رقمًا';
+
+  @override
+  String get phoneError => 'رقم الموبايل يجب أن يكون 11 رقمًا ويبدأ بـ 01';
+
+  @override
+  String get draftRestoredMessage => 'استعدنا مسودتك السابقة';
+
+  @override
+  String get serviceLabel => 'الخدمة';
 }

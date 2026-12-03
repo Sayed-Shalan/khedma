@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 
+import '../../application/presentation/application_screen.dart';
 import '../domain/gov_service.dart';
 import 'money_format.dart';
 
@@ -48,6 +49,15 @@ class ServiceDetailScreen extends StatelessWidget {
                 ],
               ),
             ),
+          const SizedBox(height: 32),
+          FilledButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => ApplicationScreen(service: service),
+              ),
+            ),
+            child: Text(l10n.applyNow),
+          ),
         ],
       ),
     );
