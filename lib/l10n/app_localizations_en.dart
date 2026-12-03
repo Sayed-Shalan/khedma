@@ -51,4 +51,49 @@ class AppLocalizationsEn extends AppLocalizations {
   String currencyEgp(String amount) {
     return 'EGP $amount';
   }
+
+  @override
+  String get applyNow => 'Start application';
+
+  @override
+  String get fullNameLabel => 'Full name (four parts)';
+
+  @override
+  String get nationalIdLabel => 'National ID number';
+
+  @override
+  String get phoneLabel => 'Mobile number';
+
+  @override
+  String get nextLabel => 'Next';
+
+  @override
+  String get backLabel => 'Back';
+
+  @override
+  String get reviewTitle => 'Review your details';
+
+  @override
+  String get submitLabel => 'Submit application';
+
+  @override
+  String get applicationSubmittedTitle => 'Application received';
+
+  @override
+  String get referenceNumberLabel => 'Reference number';
+
+  @override
+  String get requiredFieldError => 'This field is required';
+
+  @override
+  String get nationalIdError => 'National ID must be 14 digits';
+
+  @override
+  String get phoneError => 'Mobile number must be 11 digits starting with 01';
+
+  @override
+  String get draftRestoredMessage => 'We restored your saved draft';
+
+  @override
+  String get serviceLabel => 'Service';
 }

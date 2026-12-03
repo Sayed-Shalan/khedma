@@ -7,10 +7,37 @@
   "processingTimeLabel": "Processing time",
   "requiredDocumentsLabel": "Required documents",
   "daysCount": "{count, plural, =0 {today} =1 {one day} other {{count} days}}",
-  "@daysCount": { "placeholders": { "count": { "type": "int" } } },
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "freeOfCharge": "Free",
   "openServiceHint": "Open service details",
   "noResults": "No matching services",
   "currencyEgp": "EGP {amount}",
-  "@currencyEgp": { "placeholders": { "amount": { "type": "String" } } }
+  "@currencyEgp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "applyNow": "Start application",
+  "fullNameLabel": "Full name (four parts)",
+  "nationalIdLabel": "National ID number",
+  "phoneLabel": "Mobile number",
+  "nextLabel": "Next",
+  "backLabel": "Back",
+  "reviewTitle": "Review your details",
+  "submitLabel": "Submit application",
+  "applicationSubmittedTitle": "Application received",
+  "referenceNumberLabel": "Reference number",
+  "requiredFieldError": "This field is required",
+  "nationalIdError": "National ID must be 14 digits",
+  "phoneError": "Mobile number must be 11 digits starting with 01",
+  "draftRestoredMessage": "We restored your saved draft",
+  "serviceLabel": "Service"
 }

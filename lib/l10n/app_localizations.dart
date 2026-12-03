@@ -163,6 +163,96 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'{amount} جنيه'**
   String currencyEgp(String amount);
+
+  /// No description provided for @applyNow.
+  ///
+  /// In ar, this message translates to:
+  /// **'ابدأ الطلب'**
+  String get applyNow;
+
+  /// No description provided for @fullNameLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الاسم رباعي'**
+  String get fullNameLabel;
+
+  /// No description provided for @nationalIdLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم القومي'**
+  String get nationalIdLabel;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الموبايل'**
+  String get phoneLabel;
+
+  /// No description provided for @nextLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'التالي'**
+  String get nextLabel;
+
+  /// No description provided for @backLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رجوع'**
+  String get backLabel;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مراجعة البيانات'**
+  String get reviewTitle;
+
+  /// No description provided for @submitLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'إرسال الطلب'**
+  String get submitLabel;
+
+  /// No description provided for @applicationSubmittedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم استلام طلبك'**
+  String get applicationSubmittedTitle;
+
+  /// No description provided for @referenceNumberLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الطلب'**
+  String get referenceNumberLabel;
+
+  /// No description provided for @requiredFieldError.
+  ///
+  /// In ar, this message translates to:
+  /// **'هذا الحقل مطلوب'**
+  String get requiredFieldError;
+
+  /// No description provided for @nationalIdError.
+  ///
+  /// In ar, this message translates to:
+  /// **'الرقم القومي يجب أن يكون 14 رقمًا'**
+  String get nationalIdError;
+
+  /// No description provided for @phoneError.
+  ///
+  /// In ar, this message translates to:
+  /// **'رقم الموبايل يجب أن يكون 11 رقمًا ويبدأ بـ 01'**
+  String get phoneError;
+
+  /// No description provided for @draftRestoredMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'استعدنا مسودتك السابقة'**
+  String get draftRestoredMessage;
+
+  /// No description provided for @serviceLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخدمة'**
+  String get serviceLabel;
 }
 
 class _AppLocalizationsDelegate

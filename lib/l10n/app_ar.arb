@@ -7,10 +7,37 @@
   "processingTimeLabel": "مدة التنفيذ",
   "requiredDocumentsLabel": "المستندات المطلوبة",
   "daysCount": "{count, plural, =0 {اليوم} =1 {يوم واحد} =2 {يومان} few {{count} أيام} many {{count} يومًا} other {{count} يوم}}",
-  "@daysCount": { "placeholders": { "count": { "type": "int" } } },
+  "@daysCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "freeOfCharge": "مجانًا",
   "openServiceHint": "افتح تفاصيل الخدمة",
   "noResults": "لا توجد خدمات مطابقة",
   "currencyEgp": "{amount} جنيه",
-  "@currencyEgp": { "placeholders": { "amount": { "type": "String" } } }
+  "@currencyEgp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "applyNow": "ابدأ الطلب",
+  "fullNameLabel": "الاسم رباعي",
+  "nationalIdLabel": "الرقم القومي",
+  "phoneLabel": "رقم الموبايل",
+  "nextLabel": "التالي",
+  "backLabel": "رجوع",
+  "reviewTitle": "مراجعة البيانات",
+  "submitLabel": "إرسال الطلب",
+  "applicationSubmittedTitle": "تم استلام طلبك",
+  "referenceNumberLabel": "رقم الطلب",
+  "requiredFieldError": "هذا الحقل مطلوب",
+  "nationalIdError": "الرقم القومي يجب أن يكون 14 رقمًا",
+  "phoneError": "رقم الموبايل يجب أن يكون 11 رقمًا ويبدأ بـ 01",
+  "draftRestoredMessage": "استعدنا مسودتك السابقة",
+  "serviceLabel": "الخدمة"
 }
