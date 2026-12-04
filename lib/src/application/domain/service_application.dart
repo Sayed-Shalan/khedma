@@ -12,6 +12,7 @@ final class ServiceApplication {
     required this.phone,
     required this.status,
     this.referenceNumber,
+    this.submittedAt,
   });
 
   final String serviceId;
@@ -20,6 +21,9 @@ final class ServiceApplication {
   final String phone;
   final ApplicationStatus status;
   final String? referenceNumber;
+
+  /// When the application was submitted; null while it is a draft.
+  final DateTime? submittedAt;
 
   /// Egyptian national ID: 14 digits.
   static final nationalIdPattern = RegExp(r'^\d{14}$');
@@ -33,6 +37,7 @@ final class ServiceApplication {
     String? phone,
     ApplicationStatus? status,
     String? Function()? referenceNumber,
+    DateTime? Function()? submittedAt,
   }) {
     return ServiceApplication(
       serviceId: serviceId,
@@ -43,6 +48,7 @@ final class ServiceApplication {
       referenceNumber: referenceNumber != null
           ? referenceNumber()
           : this.referenceNumber,
+      submittedAt: submittedAt != null ? submittedAt() : this.submittedAt,
     );
   }
 
@@ -53,6 +59,7 @@ final class ServiceApplication {
     'phone': phone,
     'status': status.name,
     if (referenceNumber != null) 'referenceNumber': referenceNumber,
+    if (submittedAt != null) 'submittedAt': submittedAt!.toIso8601String(),
   };
 
   factory ServiceApplication.fromJson(Map<String, dynamic> json) {
@@ -63,6 +70,9 @@ final class ServiceApplication {
       phone: json['phone'] as String? ?? '',
       status: ApplicationStatus.values.byName(json['status'] as String),
       referenceNumber: json['referenceNumber'] as String?,
+      submittedAt: json['submittedAt'] == null
+          ? null
+          : DateTime.parse(json['submittedAt'] as String),
     );
   }
 }

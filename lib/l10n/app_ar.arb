@@ -39,5 +39,9 @@
   "nationalIdError": "الرقم القومي يجب أن يكون 14 رقمًا",
   "phoneError": "رقم الموبايل يجب أن يكون 11 رقمًا ويبدأ بـ 01",
   "draftRestoredMessage": "استعدنا مسودتك السابقة",
-  "serviceLabel": "الخدمة"
+  "serviceLabel": "الخدمة",
+  "myApplicationsTitle": "طلباتي",
+  "noApplicationsYet": "لم تقدم أي طلبات بعد",
+  "submittedOnLabel": "تاريخ التقديم",
+  "statusUnderReview": "قيد المراجعة"
 }

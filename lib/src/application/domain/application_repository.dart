@@ -9,6 +9,10 @@ abstract interface class ApplicationRepository {
   Future<void> saveDraft(ServiceApplication draft);
 
   /// Submits the application and returns it with a reference number.
-  /// Clears the local draft on success.
+  /// Clears the local draft on success and keeps the submitted
+  /// application for the tracking screen.
   Future<ServiceApplication> submit(ServiceApplication application);
+
+  /// Submitted applications, newest first, for the tracking screen.
+  Future<List<ServiceApplication>> listSubmissions();
 }

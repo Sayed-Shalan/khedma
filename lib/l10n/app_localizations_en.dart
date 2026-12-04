@@ -96,4 +96,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serviceLabel => 'Service';
+
+  @override
+  String get myApplicationsTitle => 'My applications';
+
+  @override
+  String get noApplicationsYet => 'No applications submitted yet';
+
+  @override
+  String get submittedOnLabel => 'Submitted on';
+
+  @override
+  String get statusUnderReview => 'Under review';
 }

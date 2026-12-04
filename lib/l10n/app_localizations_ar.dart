@@ -99,4 +99,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get serviceLabel => 'الخدمة';
+
+  @override
+  String get myApplicationsTitle => 'طلباتي';
+
+  @override
+  String get noApplicationsYet => 'لم تقدم أي طلبات بعد';
+
+  @override
+  String get submittedOnLabel => 'تاريخ التقديم';
+
+  @override
+  String get statusUnderReview => 'قيد المراجعة';
 }

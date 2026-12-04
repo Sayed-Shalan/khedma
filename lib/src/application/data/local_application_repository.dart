@@ -19,6 +19,8 @@ class LocalApplicationRepository implements ApplicationRepository {
 
   static String _draftKey(String serviceId) => 'khedma_draft_$serviceId';
 
+  static const _submissionsKey = 'khedma_submissions';
+
   @override
   Future<ServiceApplication?> loadDraft(String serviceId) async {
     final prefs = await SharedPreferences.getInstance();
@@ -52,8 +54,36 @@ class LocalApplicationRepository implements ApplicationRepository {
     final submitted = application.copyWith(
       status: ApplicationStatus.submitted,
       referenceNumber: () => _generateReference(),
+      submittedAt: () => DateTime.now(),
+    );
+    final existing = await _readSubmissions(prefs);
+    await prefs.setString(
+      _submissionsKey,
+      jsonEncode([submitted.toJson(), ...existing]),
     );
     return submitted;
+  }
+
+  @override
+  Future<List<ServiceApplication>> listSubmissions() async {
+    final prefs = await SharedPreferences.getInstance();
+    final maps = await _readSubmissions(prefs);
+    return maps.map(ServiceApplication.fromJson).toList();
+  }
+
+  /// Raw submission maps; a corrupted store reads as empty rather than
+  /// blocking the tracking screen.
+  Future<List<Map<String, dynamic>>> _readSubmissions(
+    SharedPreferences prefs,
+  ) async {
+    final raw = prefs.getString(_submissionsKey);
+    if (raw == null) return const [];
+    try {
+      return (jsonDecode(raw) as List<dynamic>).cast<Map<String, dynamic>>();
+    } on FormatException {
+      await prefs.remove(_submissionsKey);
+      return const [];
+    }
   }
 
   /// Reference numbers are date-based and random-tailed, matching the
