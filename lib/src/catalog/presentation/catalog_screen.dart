@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../application/presentation/my_applications_screen.dart';
 import '../data/providers.dart';
 import '../domain/gov_service.dart';
 import 'money_format.dart';
@@ -16,7 +17,20 @@ class CatalogScreen extends ConsumerWidget {
     final catalog = ref.watch(catalogProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.catalogTitle)),
+      appBar: AppBar(
+        title: Text(l10n.catalogTitle),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.assignment_outlined),
+            tooltip: l10n.myApplicationsTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const MyApplicationsScreen(),
+              ),
+            ),
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(

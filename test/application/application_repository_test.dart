@@ -59,4 +59,44 @@ void main() {
     );
     expect(await repository.loadDraft('passport-renewal'), isNull);
   });
+
+  group('submissions', () {
+    test('submit keeps the application for the tracking screen', () async {
+      final submitted = await repository.submit(draft);
+
+      final submissions = await repository.listSubmissions();
+      expect(submissions, hasLength(1));
+      expect(submissions.single.referenceNumber, submitted.referenceNumber);
+      expect(submissions.single.status, ApplicationStatus.submitted);
+      expect(submissions.single.submittedAt, isNotNull);
+    });
+
+    test('submissions list newest first', () async {
+      await repository.submit(draft);
+      await repository.submit(draft.copyWith(fullName: 'Second Applicant'));
+
+      final submissions = await repository.listSubmissions();
+      expect(submissions, hasLength(2));
+      expect(submissions.first.fullName, 'Second Applicant');
+    });
+
+    test('a corrupted submissions store reads as empty', () async {
+      SharedPreferences.setMockInitialValues({
+        'flutter.khedma_submissions': '{not json',
+      });
+
+      expect(await repository.listSubmissions(), isEmpty);
+    });
+
+    test('draft json without submittedAt still parses', () async {
+      SharedPreferences.setMockInitialValues({
+        'flutter.khedma_submissions':
+            '[{"serviceId":"passport-renewal","fullName":"Sayed","nationalId":"29501011234567","phone":"01120207774","status":"submitted","referenceNumber":"20261203-123456"}]',
+      });
+
+      final submissions = await repository.listSubmissions();
+      expect(submissions, hasLength(1));
+      expect(submissions.single.submittedAt, isNull);
+    });
+  });
 }

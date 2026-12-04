@@ -253,6 +253,30 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'الخدمة'**
   String get serviceLabel;
+
+  /// No description provided for @myApplicationsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'طلباتي'**
+  String get myApplicationsTitle;
+
+  /// No description provided for @noApplicationsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لم تقدم أي طلبات بعد'**
+  String get noApplicationsYet;
+
+  /// No description provided for @submittedOnLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تاريخ التقديم'**
+  String get submittedOnLabel;
+
+  /// No description provided for @statusUnderReview.
+  ///
+  /// In ar, this message translates to:
+  /// **'قيد المراجعة'**
+  String get statusUnderReview;
 }
 
 class _AppLocalizationsDelegate
