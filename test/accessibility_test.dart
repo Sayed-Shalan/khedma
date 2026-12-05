@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:khedma/src/app.dart';
+import 'package:khedma/src/application/data/local_application_repository.dart';
+import 'package:khedma/src/application/data/providers.dart';
+import 'package:khedma/src/catalog/data/fake_service_repository.dart';
+import 'package:khedma/src/catalog/data/providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Accessibility audit: every primary screen must pass Flutter's
+/// accessibility guidelines in both locales, and must not overflow at
+/// 2x text scale. These tests are the regression net for the project's
+/// accessibility-first claim.
+Widget buildSubject({Locale locale = const Locale('ar')}) {
+  return ProviderScope(
+    overrides: [
+      serviceRepositoryProvider.overrideWithValue(
+        FakeServiceRepository(latency: Duration.zero),
+      ),
+      applicationRepositoryProvider.overrideWithValue(
+        LocalApplicationRepository(submissionLatency: Duration.zero),
+      ),
+    ],
+    child: KhedmaApp(localeOverride: locale),
+  );
+}
+
+Future<void> expectAccessible(WidgetTester tester) async {
+  await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(textContrastGuideline));
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('catalog screen', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        handle.dispose();
+      });
+    }
+  });
+
+  group('service detail screen', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(Card).first);
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        handle.dispose();
+      });
+    }
+  });
+
+  group('application form', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(Card).first);
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.text(
+            locale.languageCode == 'ar' ? 'ابدأ الطلب' : 'Start application',
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        handle.dispose();
+      });
+    }
+  });
+
+  group('text scaling', () {
+    testWidgets('application form renders at 2x text scale without overflow', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: buildSubject(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(Card).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('ابدأ الطلب'));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('الرقم القومي'), findsOneWidget);
+    });
+  });
+}
