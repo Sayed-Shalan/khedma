@@ -87,19 +87,25 @@ class _ServiceCard extends StatelessWidget {
     // The whole card announces itself as one actionable item with the
     // service name, fee and duration, so a screen reader user hears
     // everything in one stop instead of walking the rows.
+    void openService() => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ServiceDetailScreen(service: service),
+      ),
+    );
+
     return Semantics(
       button: true,
       label:
           '$name. ${l10n.feeLabel}: $fee. '
           '${l10n.processingTimeLabel}: $time. ${l10n.openServiceHint}',
+      onTap: openService,
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         child: InkWell(
-          onTap: () => Navigator.of(context).push(
-            MaterialPageRoute<void>(
-              builder: (_) => ServiceDetailScreen(service: service),
-            ),
-          ),
+          // The InkWell's own semantics node would duplicate the labeled
+          // card node as an unlabeled tap target.
+          excludeFromSemantics: true,
+          onTap: openService,
           // 48dp minimum touch target, kept generous on purpose.
           child: Padding(
             padding: const EdgeInsets.all(16),
