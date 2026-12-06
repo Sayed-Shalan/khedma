@@ -277,6 +277,72 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'قيد المراجعة'**
   String get statusUnderReview;
+
+  /// No description provided for @bookAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز موعد'**
+  String get bookAppointment;
+
+  /// No description provided for @officeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المكتب'**
+  String get officeLabel;
+
+  /// No description provided for @officeCairo.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتب القاهرة'**
+  String get officeCairo;
+
+  /// No description provided for @officeGiza.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتب الجيزة'**
+  String get officeGiza;
+
+  /// No description provided for @officeAlexandria.
+  ///
+  /// In ar, this message translates to:
+  /// **'مكتب الإسكندرية'**
+  String get officeAlexandria;
+
+  /// No description provided for @appointmentDayLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اليوم'**
+  String get appointmentDayLabel;
+
+  /// No description provided for @timeSlotLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الوقت'**
+  String get timeSlotLabel;
+
+  /// No description provided for @confirmBookingLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'تأكيد الحجز'**
+  String get confirmBookingLabel;
+
+  /// No description provided for @bookingConfirmedTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حجز موعدك'**
+  String get bookingConfirmedTitle;
+
+  /// No description provided for @confirmationCodeLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'كود التأكيد'**
+  String get confirmationCodeLabel;
+
+  /// No description provided for @selectDayAndTimeError.
+  ///
+  /// In ar, this message translates to:
+  /// **'اختر اليوم والوقت'**
+  String get selectDayAndTimeError;
 }
 
 class _AppLocalizationsDelegate

@@ -1,0 +1,61 @@
+import 'dart:convert';
+import 'dart:math';
+
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../domain/appointment_repository.dart';
+import '../domain/service_appointment.dart';
+
+/// Stores booked appointments on-device.
+///
+/// Booking sits behind the same interface a remote implementation would
+/// use, with latency and a generated confirmation code, so the UI code is
+/// the code a real backend would drive.
+class LocalAppointmentRepository implements AppointmentRepository {
+  LocalAppointmentRepository({
+    this.bookingLatency = const Duration(milliseconds: 400),
+    Random? random,
+  }) : _random = random ?? Random();
+
+  final Duration bookingLatency;
+  final Random _random;
+
+  static const _key = 'khedma_appointments';
+
+  @override
+  Future<List<ServiceAppointment>> listAppointments() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_key);
+    if (raw == null) return const [];
+    try {
+      final list = jsonDecode(raw) as List<dynamic>;
+      return [
+        for (final entry in list)
+          ServiceAppointment.fromJson(entry as Map<String, dynamic>),
+      ];
+    } on FormatException {
+      // A corrupted store must not block new bookings.
+      await prefs.remove(_key);
+      return const [];
+    }
+  }
+
+  @override
+  Future<ServiceAppointment> book(ServiceAppointment appointment) async {
+    await Future<void>.delayed(bookingLatency);
+    final booked = appointment.copyWith(
+      confirmationCode: () => _generateCode(),
+      bookedAt: () => DateTime.now(),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    final existing = await listAppointments();
+    await prefs.setString(
+      _key,
+      jsonEncode([booked.toJson(), for (final a in existing) a.toJson()]),
+    );
+    return booked;
+  }
+
+  /// Six-digit confirmation code, shown at the office door.
+  String _generateCode() => (_random.nextInt(900000) + 100000).toString();
+}
