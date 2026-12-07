@@ -111,4 +111,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get statusUnderReview => 'قيد المراجعة';
+
+  @override
+  String get bookAppointment => 'احجز موعد';
+
+  @override
+  String get officeLabel => 'المكتب';
+
+  @override
+  String get officeCairo => 'مكتب القاهرة';
+
+  @override
+  String get officeGiza => 'مكتب الجيزة';
+
+  @override
+  String get officeAlexandria => 'مكتب الإسكندرية';
+
+  @override
+  String get appointmentDayLabel => 'اليوم';
+
+  @override
+  String get timeSlotLabel => 'الوقت';
+
+  @override
+  String get confirmBookingLabel => 'تأكيد الحجز';
+
+  @override
+  String get bookingConfirmedTitle => 'تم حجز موعدك';
+
+  @override
+  String get confirmationCodeLabel => 'كود التأكيد';
+
+  @override
+  String get selectDayAndTimeError => 'اختر اليوم والوقت';
 }

@@ -108,4 +108,37 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get statusUnderReview => 'Under review';
+
+  @override
+  String get bookAppointment => 'Book an appointment';
+
+  @override
+  String get officeLabel => 'Office';
+
+  @override
+  String get officeCairo => 'Cairo office';
+
+  @override
+  String get officeGiza => 'Giza office';
+
+  @override
+  String get officeAlexandria => 'Alexandria office';
+
+  @override
+  String get appointmentDayLabel => 'Day';
+
+  @override
+  String get timeSlotLabel => 'Time';
+
+  @override
+  String get confirmBookingLabel => 'Confirm booking';
+
+  @override
+  String get bookingConfirmedTitle => 'Your appointment is booked';
+
+  @override
+  String get confirmationCodeLabel => 'Confirmation code';
+
+  @override
+  String get selectDayAndTimeError => 'Pick a day and a time';
 }

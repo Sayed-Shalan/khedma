@@ -82,6 +82,27 @@ void main() {
     }
   });
 
+  group('appointment booking screen', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byType(Card).first);
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.text(
+            locale.languageCode == 'ar' ? 'احجز موعد' : 'Book an appointment',
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        handle.dispose();
+      });
+    }
+  });
+
   group('text scaling', () {
     testWidgets('application form renders at 2x text scale without overflow', (
       tester,

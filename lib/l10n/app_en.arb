@@ -43,5 +43,16 @@
   "myApplicationsTitle": "My applications",
   "noApplicationsYet": "No applications submitted yet",
   "submittedOnLabel": "Submitted on",
-  "statusUnderReview": "Under review"
+  "statusUnderReview": "Under review",
+  "bookAppointment": "Book an appointment",
+  "officeLabel": "Office",
+  "officeCairo": "Cairo office",
+  "officeGiza": "Giza office",
+  "officeAlexandria": "Alexandria office",
+  "appointmentDayLabel": "Day",
+  "timeSlotLabel": "Time",
+  "confirmBookingLabel": "Confirm booking",
+  "bookingConfirmedTitle": "Your appointment is booked",
+  "confirmationCodeLabel": "Confirmation code",
+  "selectDayAndTimeError": "Pick a day and a time"
 }

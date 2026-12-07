@@ -43,5 +43,16 @@
   "myApplicationsTitle": "طلباتي",
   "noApplicationsYet": "لم تقدم أي طلبات بعد",
   "submittedOnLabel": "تاريخ التقديم",
-  "statusUnderReview": "قيد المراجعة"
+  "statusUnderReview": "قيد المراجعة",
+  "bookAppointment": "احجز موعد",
+  "officeLabel": "المكتب",
+  "officeCairo": "مكتب القاهرة",
+  "officeGiza": "مكتب الجيزة",
+  "officeAlexandria": "مكتب الإسكندرية",
+  "appointmentDayLabel": "اليوم",
+  "timeSlotLabel": "الوقت",
+  "confirmBookingLabel": "تأكيد الحجز",
+  "bookingConfirmedTitle": "تم حجز موعدك",
+  "confirmationCodeLabel": "كود التأكيد",
+  "selectDayAndTimeError": "اختر اليوم والوقت"
 }

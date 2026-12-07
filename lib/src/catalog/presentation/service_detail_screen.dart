@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 
 import '../../application/presentation/application_screen.dart';
+import '../../appointments/presentation/booking_screen.dart';
 import '../domain/gov_service.dart';
 import 'money_format.dart';
 
@@ -57,6 +58,16 @@ class ServiceDetailScreen extends StatelessWidget {
               ),
             ),
             child: Text(l10n.applyNow),
+          ),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => AppointmentBookingScreen(service: service),
+              ),
+            ),
+            icon: const Icon(Icons.event_available),
+            label: Text(l10n.bookAppointment),
           ),
         ],
       ),
