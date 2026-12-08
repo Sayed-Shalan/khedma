@@ -108,7 +108,7 @@ void main() {
       testWidgets('meets accessibility guidelines ($locale)', (tester) async {
         SharedPreferences.setMockInitialValues({
           'khedma_appointments':
-              '[{"serviceId":"passport","officeId":"cairo","day":"2027-01-05T00:00:00.000","timeSlot":"10:00","confirmationCode":"424242"}]',
+              '[{"serviceId":"passport-renewal","officeId":"cairo","day":"2027-01-05T00:00:00.000","timeSlot":"10:00","confirmationCode":"424242"}]',
         });
         final handle = tester.ensureSemantics();
         await tester.pumpWidget(buildSubject(locale: locale));

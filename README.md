@@ -15,6 +15,29 @@ It uses a realistic Egyptian service catalog behind a repository interface
 with a fake implementation. No real government data, no backend, no
 payments.
 
+## Screenshots
+
+Rendered from the app itself at 1080x2160, Arabic, right-to-left.
+
+| Catalog | Service detail | Application form |
+| --- | --- | --- |
+| ![Catalog](docs/screenshots/catalog_ar.png) | ![Service detail](docs/screenshots/service_detail_ar.png) | ![Application form](docs/screenshots/application_ar.png) |
+
+| Appointment booking | My appointments |
+| --- | --- |
+| ![Booking](docs/screenshots/booking_ar.png) | ![My appointments](docs/screenshots/my_appointments_ar.png) |
+
+Regenerate them after a UI change:
+
+```sh
+flutter test tool/screenshots_test.dart --update-goldens
+```
+
+That test lives outside `test/` on purpose: it produces documentation rather
+than asserting anything, so CI does not compare pixels. It loads the real
+Roboto and Noto Kufi Arabic fonts, because the test binding otherwise draws
+every glyph as a placeholder box.
+
 ## What it demonstrates
 
 - **Arabic-first localization.** The template string catalog is Arabic;
@@ -30,6 +53,13 @@ payments.
 - **Bilingual data modeling.** Service content is data (Arabic and English
   fields on the model), because it would come from a content API; UI chrome
   is localized strings. Search matches both languages.
+- **A full service journey, offline.** Browse the catalog, submit an
+  application with a draft that survives the app being killed, book an office
+  appointment, and find the confirmation code again later. Everything is
+  stored on device behind repository interfaces a real backend would replace.
+- **One numeral system per screen.** Fees and dates use Western digits in
+  Arabic too, matching Egyptian official documents, so no screen mixes
+  `١٠ ديسمبر` with `5,000 جنيه`.
 - **The same engineering bar as a production app:** clean layering, Riverpod
   state, Conventional Commits, feature branches, PRs, green CI on every
   merge.
@@ -39,12 +69,21 @@ payments.
 ```
 lib/
   main.dart
+  l10n/                      # Arabic template ARB + English, generated code
   src/
     app.dart                 # locale resolution, theme, RTL baseline
-    catalog/
-      domain/                # GovService, ServiceRepository (interface)
-      data/                  # FakeServiceRepository, Riverpod providers
-      presentation/          # catalog list, service detail, fee formatting
+    core/format/             # date formatting with a single numeral policy
+    catalog/                 # services: model, fake repository, list, detail
+    application/             # multi-step form, drafts, submission tracking
+    appointments/            # booking, confirmation code, my appointments
+test/
+  accessibility_test.dart    # guideline audits for every screen, both locales
+  ...                        # unit and widget tests next to the code they cover
+tool/
+  screenshots_test.dart      # renders docs/screenshots (not part of CI)
+docs/
+  adr/                       # architecture decision records
+  screenshots/               # images used by this README
 ```
 
 Decisions are recorded in [docs/adr](docs/adr).
@@ -67,8 +106,10 @@ to English; that is deliberate ([ADR 0001](docs/adr/0001-arabic-first-rtl.md)).
 
 ## Status
 
-Active development. Screenshots land with the first visual milestone; the
-default branch is kept green.
+Active development, default branch kept green. Built so far: catalog and
+search, multi-step application with draft persistence, submission tracking
+with reference numbers, office appointment booking with confirmation codes, and
+accessibility audits on every screen in both locales.
 
 ## License
 

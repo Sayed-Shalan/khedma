@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/format/app_date_format.dart';
 import '../../catalog/data/providers.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
@@ -64,9 +64,7 @@ class _ApplicationCard extends StatelessWidget {
     final name = service?.localizedName(locale) ?? application.serviceId;
     final submitted = application.submittedAt == null
         ? null
-        : DateFormat.yMMMd(
-            locale.languageCode,
-          ).format(application.submittedAt!.toLocal());
+        : formatDate(application.submittedAt!, locale.languageCode);
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
       child: Padding(
