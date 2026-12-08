@@ -141,4 +141,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectDayAndTimeError => 'Pick a day and a time';
+
+  @override
+  String get myAppointmentsTitle => 'My appointments';
+
+  @override
+  String get noAppointmentsYet => 'No appointments booked yet';
+
+  @override
+  String get upcomingAppointmentsLabel => 'Upcoming';
+
+  @override
+  String get pastAppointmentsLabel => 'Past appointments';
+
+  @override
+  String get viewMyAppointments => 'View my appointments';
 }
