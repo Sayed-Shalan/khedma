@@ -19,6 +19,9 @@ void main() {
     expect(formatted, contains('ديسمبر'));
     expect(formatted, contains('10'));
     expect(formatted, isNot(contains('١٠')));
+    // Right-to-left marks keep the day rightmost when rendered.
+    expect(formatted.startsWith('\u200F'), isTrue);
+    expect(formatted.endsWith('\u200F'), isTrue);
     // No Arabic-Indic digit survives anywhere in the string.
     for (var unit = 0x0660; unit <= 0x0669; unit++) {
       expect(formatted.contains(String.fromCharCode(unit)), isFalse);
@@ -33,6 +36,7 @@ void main() {
     );
     expect(formatted, contains('Dec'));
     expect(formatted, contains('2026'));
+    expect(formatted.contains('\u200F'), isFalse);
   });
 
   test('toWesternDigits maps only Arabic-Indic digits', () {

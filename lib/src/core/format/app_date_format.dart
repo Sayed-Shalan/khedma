@@ -14,13 +14,17 @@ String formatDate(
   String languageCode, {
   bool withWeekday = false,
 }) {
-  final pattern = withWeekday
-      ? DateFormat.yMMMEd('ar')
-      : DateFormat.yMMMd('ar');
-  final format = languageCode == 'ar'
-      ? pattern
-      : (withWeekday ? DateFormat.yMMMEd('en') : DateFormat.yMMMd('en'));
-  return toWesternDigits(format.format(value.toLocal()));
+  // Accept a bare language code or a full tag such as `ar-EG`.
+  final language = languageCode.split('-').first;
+  final format = withWeekday
+      ? DateFormat.yMMMEd(language)
+      : DateFormat.yMMMd(language);
+  final formatted = toWesternDigits(format.format(value.toLocal()));
+  if (language != 'ar') return formatted;
+  // Western digits are weak-directional runs, so inside right-to-left text the
+  // bidi algorithm parks the day at the far left ("10 2026 ديسمبر"). Marks
+  // around the whole date pin the order: day rightmost, then month, then year.
+  return '\u200F$formatted\u200F';
 }
 
 /// Rewrites Arabic-Indic digits (U+0660-U+0669) as ASCII digits and leaves
