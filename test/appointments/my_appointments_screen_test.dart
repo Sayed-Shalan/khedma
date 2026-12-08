@@ -43,8 +43,8 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'khedma_appointments':
           '['
-          '{"serviceId":"passport","officeId":"giza","day":"${past.toIso8601String()}","timeSlot":"11:00","confirmationCode":"111222"},'
-          '{"serviceId":"passport","officeId":"cairo","day":"${future.toIso8601String()}","timeSlot":"09:00","confirmationCode":"333444"}'
+          '{"serviceId":"passport-renewal","officeId":"giza","day":"${past.toIso8601String()}","timeSlot":"11:00","confirmationCode":"111222"},'
+          '{"serviceId":"passport-renewal","officeId":"cairo","day":"${future.toIso8601String()}","timeSlot":"09:00","confirmationCode":"333444"}'
           ']',
     });
     await tester.pumpWidget(buildSubject());
@@ -60,6 +60,8 @@ void main() {
       lessThan(tester.getTopLeft(find.textContaining('111222')).dy),
     );
     expect(find.textContaining('مكتب القاهرة'), findsOneWidget);
+    // The service name comes from the catalog, not the raw id.
+    expect(find.text('تجديد جواز السفر'), findsNWidgets(2));
   });
 
   testWidgets('renders English copy in the en locale', (tester) async {

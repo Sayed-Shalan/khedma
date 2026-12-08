@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 
+import '../../core/format/app_date_format.dart';
 import '../../catalog/data/providers.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
@@ -121,9 +121,11 @@ class _AppointmentCard extends StatelessWidget {
     final locale = Localizations.localeOf(context);
     final theme = Theme.of(context);
     final name = service?.localizedName(locale) ?? appointment.serviceId;
-    final day = DateFormat.yMMMEd(
+    final day = formatDate(
+      appointment.day,
       locale.languageCode,
-    ).format(appointment.day.toLocal());
+      withWeekday: true,
+    );
     return Opacity(
       opacity: dimmed ? 0.6 : 1,
       child: Card(

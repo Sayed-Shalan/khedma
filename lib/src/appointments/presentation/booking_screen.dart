@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 
+import '../../core/format/app_date_format.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
 import '../domain/service_appointment.dart';
@@ -125,7 +125,7 @@ class _AppointmentBookingScreenState
             ),
             _ConfirmationRow(
               label: l10n.appointmentDayLabel,
-              value: DateFormat.yMMMEd(locale).format(confirmed.day),
+              value: formatDate(confirmed.day, locale, withWeekday: true),
             ),
             _ConfirmationRow(
               label: l10n.timeSlotLabel,
@@ -170,7 +170,7 @@ class _AppointmentBookingScreenState
                 for (final day in _workingDays)
                   DropdownMenuItem(
                     value: day,
-                    child: Text(DateFormat.yMMMEd(locale).format(day)),
+                    child: Text(formatDate(day, locale, withWeekday: true)),
                   ),
               ],
               onChanged: (day) => setState(() => _day = day),
