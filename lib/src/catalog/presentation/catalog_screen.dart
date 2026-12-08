@@ -3,6 +3,7 @@ import 'package:khedma/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/presentation/my_applications_screen.dart';
+import '../../appointments/presentation/my_appointments_screen.dart';
 import '../data/providers.dart';
 import '../domain/gov_service.dart';
 import 'money_format.dart';
@@ -20,6 +21,15 @@ class CatalogScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.catalogTitle),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.event_available_outlined),
+            tooltip: l10n.myAppointmentsTitle,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => const MyAppointmentsScreen(),
+              ),
+            ),
+          ),
           IconButton(
             icon: const Icon(Icons.assignment_outlined),
             tooltip: l10n.myApplicationsTitle,

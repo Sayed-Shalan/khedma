@@ -343,6 +343,36 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'اختر اليوم والوقت'**
   String get selectDayAndTimeError;
+
+  /// No description provided for @myAppointmentsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيدي'**
+  String get myAppointmentsTitle;
+
+  /// No description provided for @noAppointmentsYet.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد مواعيد محجوزة بعد'**
+  String get noAppointmentsYet;
+
+  /// No description provided for @upcomingAppointmentsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'المواعيد القادمة'**
+  String get upcomingAppointmentsLabel;
+
+  /// No description provided for @pastAppointmentsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد سابقة'**
+  String get pastAppointmentsLabel;
+
+  /// No description provided for @viewMyAppointments.
+  ///
+  /// In ar, this message translates to:
+  /// **'عرض مواعيدي'**
+  String get viewMyAppointments;
 }
 
 class _AppLocalizationsDelegate

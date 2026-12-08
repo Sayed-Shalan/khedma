@@ -54,5 +54,10 @@
   "confirmBookingLabel": "Confirm booking",
   "bookingConfirmedTitle": "Your appointment is booked",
   "confirmationCodeLabel": "Confirmation code",
-  "selectDayAndTimeError": "Pick a day and a time"
+  "selectDayAndTimeError": "Pick a day and a time",
+  "myAppointmentsTitle": "My appointments",
+  "noAppointmentsYet": "No appointments booked yet",
+  "upcomingAppointmentsLabel": "Upcoming",
+  "pastAppointmentsLabel": "Past appointments",
+  "viewMyAppointments": "View my appointments"
 }

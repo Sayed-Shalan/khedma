@@ -103,6 +103,28 @@ void main() {
     }
   });
 
+  group('my appointments screen', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        SharedPreferences.setMockInitialValues({
+          'khedma_appointments':
+              '[{"serviceId":"passport","officeId":"cairo","day":"2027-01-05T00:00:00.000","timeSlot":"10:00","confirmationCode":"424242"}]',
+        });
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byTooltip(
+            locale.languageCode == 'ar' ? 'مواعيدي' : 'My appointments',
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        handle.dispose();
+      });
+    }
+  });
+
   group('text scaling', () {
     testWidgets('application form renders at 2x text scale without overflow', (
       tester,

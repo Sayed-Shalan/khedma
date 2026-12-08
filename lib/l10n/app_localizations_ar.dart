@@ -144,4 +144,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectDayAndTimeError => 'اختر اليوم والوقت';
+
+  @override
+  String get myAppointmentsTitle => 'مواعيدي';
+
+  @override
+  String get noAppointmentsYet => 'لا توجد مواعيد محجوزة بعد';
+
+  @override
+  String get upcomingAppointmentsLabel => 'المواعيد القادمة';
+
+  @override
+  String get pastAppointmentsLabel => 'مواعيد سابقة';
+
+  @override
+  String get viewMyAppointments => 'عرض مواعيدي';
 }

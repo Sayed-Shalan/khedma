@@ -6,6 +6,7 @@ import 'package:khedma/l10n/app_localizations.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
 import '../domain/service_appointment.dart';
+import 'my_appointments_screen.dart';
 
 /// Books an office appointment for a service: office, working day, and a
 /// time slot. The confirmation code the citizen shows at the door is the
@@ -129,6 +130,16 @@ class _AppointmentBookingScreenState
             _ConfirmationRow(
               label: l10n.timeSlotLabel,
               value: confirmed.timeSlot,
+            ),
+            const SizedBox(height: 24),
+            OutlinedButton.icon(
+              onPressed: () => Navigator.of(context).pushReplacement(
+                MaterialPageRoute<void>(
+                  builder: (context) => const MyAppointmentsScreen(),
+                ),
+              ),
+              icon: const Icon(Icons.event_available_outlined),
+              label: Text(l10n.viewMyAppointments),
             ),
           ] else ...[
             DropdownButtonFormField<String>(

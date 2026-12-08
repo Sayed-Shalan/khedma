@@ -54,5 +54,10 @@
   "confirmBookingLabel": "تأكيد الحجز",
   "bookingConfirmedTitle": "تم حجز موعدك",
   "confirmationCodeLabel": "كود التأكيد",
-  "selectDayAndTimeError": "اختر اليوم والوقت"
+  "selectDayAndTimeError": "اختر اليوم والوقت",
+  "myAppointmentsTitle": "مواعيدي",
+  "noAppointmentsYet": "لا توجد مواعيد محجوزة بعد",
+  "upcomingAppointmentsLabel": "المواعيد القادمة",
+  "pastAppointmentsLabel": "مواعيد سابقة",
+  "viewMyAppointments": "عرض مواعيدي"
 }
