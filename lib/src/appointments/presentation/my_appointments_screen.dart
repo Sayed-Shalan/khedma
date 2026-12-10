@@ -39,12 +39,18 @@ class MyAppointmentsScreen extends ConsumerWidget {
             );
           }
           final today = _dateOnly(DateTime.now());
-          final upcoming =
-              booked.where((a) => !_dateOnly(a.day).isBefore(today)).toList()
-                ..sort(_byStart);
+          bool isUpcoming(ServiceAppointment a) =>
+              !a.isCancelled && !_dateOnly(a.day).isBefore(today);
+          final upcoming = booked.where(isUpcoming).toList()..sort(_byStart);
           final past =
-              booked.where((a) => _dateOnly(a.day).isBefore(today)).toList()
+              booked
+                  .where(
+                    (a) => !a.isCancelled && _dateOnly(a.day).isBefore(today),
+                  )
+                  .toList()
                 ..sort((a, b) => _byStart(b, a));
+          final cancelled = booked.where((a) => a.isCancelled).toList()
+            ..sort((a, b) => _byStart(b, a));
           return ListView(
             padding: const EdgeInsets.symmetric(vertical: 8),
             children: [
@@ -54,6 +60,7 @@ class MyAppointmentsScreen extends ConsumerWidget {
                   _AppointmentCard(
                     appointment: appointment,
                     service: _findService(catalog, appointment.serviceId),
+                    onCancel: () => _confirmCancel(context, ref, appointment),
                   ),
               ],
               if (past.isNotEmpty) ...[
@@ -65,11 +72,56 @@ class MyAppointmentsScreen extends ConsumerWidget {
                     dimmed: true,
                   ),
               ],
+              if (cancelled.isNotEmpty) ...[
+                _SectionHeader(label: l10n.cancelledAppointmentsLabel),
+                for (final appointment in cancelled)
+                  _AppointmentCard(
+                    appointment: appointment,
+                    service: _findService(catalog, appointment.serviceId),
+                    dimmed: true,
+                  ),
+              ],
             ],
           );
         },
       ),
     );
+  }
+
+  /// Cancelling is irreversible, so it goes through an explicit dialog that
+  /// names what is being cancelled rather than a one-tap action.
+  Future<void> _confirmCancel(
+    BuildContext context,
+    WidgetRef ref,
+    ServiceAppointment appointment,
+  ) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.cancelAppointmentTitle),
+        content: Text(l10n.cancelAppointmentBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.keepAppointment),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.confirmCancelAppointment),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    final code = appointment.confirmationCode;
+    if (code == null) return;
+    await ref.read(appointmentRepositoryProvider).cancel(code);
+    ref.invalidate(appointmentsProvider);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(l10n.appointmentCancelledMessage)));
   }
 
   static DateTime _dateOnly(DateTime value) =>
@@ -109,11 +161,13 @@ class _AppointmentCard extends StatelessWidget {
     required this.appointment,
     this.service,
     this.dimmed = false,
+    this.onCancel,
   });
 
   final ServiceAppointment appointment;
   final GovService? service;
   final bool dimmed;
+  final VoidCallback? onCancel;
 
   @override
   Widget build(BuildContext context) {
@@ -158,6 +212,23 @@ class _AppointmentCard extends StatelessWidget {
                   fontFeatures: const [FontFeature.tabularFigures()],
                 ),
               ),
+              if (appointment.isCancelled)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8),
+                  child: Chip(
+                    label: Text(l10n.statusCancelled),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+              if (onCancel != null)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    onPressed: onCancel,
+                    icon: const Icon(Icons.event_busy_outlined),
+                    label: Text(l10n.cancelAppointment),
+                  ),
+                ),
             ],
           ),
         ),

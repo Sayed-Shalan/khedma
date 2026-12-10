@@ -8,4 +8,8 @@ abstract interface class AppointmentRepository {
 
   /// Books the appointment and returns it with its confirmation code.
   Future<ServiceAppointment> book(ServiceAppointment appointment);
+
+  /// Cancels the appointment identified by its confirmation code. Returns the
+  /// cancelled appointment, or null when no appointment carries that code.
+  Future<ServiceAppointment?> cancel(String confirmationCode);
 }

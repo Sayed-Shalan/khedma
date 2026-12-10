@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:khedma/src/appointments/domain/service_appointment.dart';
+import 'package:khedma/src/appointments/data/local_appointment_repository.dart';
 import 'package:khedma/src/appointments/presentation/my_appointments_screen.dart';
 import 'package:khedma/src/catalog/data/fake_service_repository.dart';
 import 'package:khedma/src/catalog/data/providers.dart';
@@ -62,6 +63,44 @@ void main() {
     expect(find.textContaining('مكتب القاهرة'), findsOneWidget);
     // The service name comes from the catalog, not the raw id.
     expect(find.text('تجديد جواز السفر'), findsNWidgets(2));
+  });
+
+  testWidgets('cancelling an upcoming appointment moves it to the cancelled '
+      'section after confirmation', (tester) async {
+    final soon = DateTime.now().add(const Duration(days: 2));
+    SharedPreferences.setMockInitialValues({
+      'khedma_appointments':
+          '[{"serviceId":"passport-renewal","officeId":"cairo","day":"${soon.toIso8601String()}","timeSlot":"10:00","confirmationCode":"482913"}]',
+    });
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('إلغاء الموعد'));
+    await tester.pumpAndSettle();
+    expect(find.text('إلغاء الموعد؟'), findsOneWidget);
+
+    // Backing out leaves the appointment alone.
+    await tester.tap(find.text('احتفظ بالموعد'));
+    await tester.pumpAndSettle();
+    expect(find.text('المواعيد القادمة'), findsOneWidget);
+
+    await tester.tap(find.text('إلغاء الموعد'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('نعم، ألغِ الموعد'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('مواعيد ملغاة'), findsOneWidget);
+    expect(find.text('ملغى'), findsOneWidget);
+    expect(find.text('المواعيد القادمة'), findsNothing);
+
+    final stored = await LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    ).listAppointments();
+    expect(stored.single.isCancelled, isTrue);
   });
 
   testWidgets('renders English copy in the en locale', (tester) async {

@@ -159,4 +159,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewMyAppointments => 'عرض مواعيدي';
+
+  @override
+  String get cancelAppointment => 'إلغاء الموعد';
+
+  @override
+  String get cancelAppointmentTitle => 'إلغاء الموعد؟';
+
+  @override
+  String get cancelAppointmentBody =>
+      'لا يمكن التراجع عن الإلغاء. يمكنك حجز موعد جديد في أي وقت.';
+
+  @override
+  String get keepAppointment => 'احتفظ بالموعد';
+
+  @override
+  String get confirmCancelAppointment => 'نعم، ألغِ الموعد';
+
+  @override
+  String get cancelledAppointmentsLabel => 'مواعيد ملغاة';
+
+  @override
+  String get statusCancelled => 'ملغى';
+
+  @override
+  String get appointmentCancelledMessage => 'تم إلغاء الموعد';
 }

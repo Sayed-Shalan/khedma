@@ -171,7 +171,8 @@ void main() {
   });
 
   testWidgets('my appointments (ar)', (tester) async {
-    final soon = DateTime.now().add(const Duration(days: 2));
+    // A Sunday: offices are closed on Fridays and Saturdays.
+    final soon = DateTime(2026, 12, 13);
     SharedPreferences.setMockInitialValues({
       'khedma_appointments':
           '[{"serviceId":"passport-renewal","officeId":"cairo","day":"${soon.toIso8601String()}","timeSlot":"10:00","confirmationCode":"482913"}]',

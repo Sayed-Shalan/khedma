@@ -59,5 +59,13 @@
   "noAppointmentsYet": "No appointments booked yet",
   "upcomingAppointmentsLabel": "Upcoming",
   "pastAppointmentsLabel": "Past appointments",
-  "viewMyAppointments": "View my appointments"
+  "viewMyAppointments": "View my appointments",
+  "cancelAppointment": "Cancel appointment",
+  "cancelAppointmentTitle": "Cancel this appointment?",
+  "cancelAppointmentBody": "This cannot be undone. You can book a new appointment at any time.",
+  "keepAppointment": "Keep it",
+  "confirmCancelAppointment": "Yes, cancel it",
+  "cancelledAppointmentsLabel": "Cancelled",
+  "statusCancelled": "Cancelled",
+  "appointmentCancelledMessage": "Appointment cancelled"
 }
