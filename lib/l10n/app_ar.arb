@@ -59,5 +59,13 @@
   "noAppointmentsYet": "لا توجد مواعيد محجوزة بعد",
   "upcomingAppointmentsLabel": "المواعيد القادمة",
   "pastAppointmentsLabel": "مواعيد سابقة",
-  "viewMyAppointments": "عرض مواعيدي"
+  "viewMyAppointments": "عرض مواعيدي",
+  "cancelAppointment": "إلغاء الموعد",
+  "cancelAppointmentTitle": "إلغاء الموعد؟",
+  "cancelAppointmentBody": "لا يمكن التراجع عن الإلغاء. يمكنك حجز موعد جديد في أي وقت.",
+  "keepAppointment": "احتفظ بالموعد",
+  "confirmCancelAppointment": "نعم، ألغِ الموعد",
+  "cancelledAppointmentsLabel": "مواعيد ملغاة",
+  "statusCancelled": "ملغى",
+  "appointmentCancelledMessage": "تم إلغاء الموعد"
 }

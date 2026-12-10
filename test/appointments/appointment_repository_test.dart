@@ -39,6 +39,35 @@ void main() {
     expect(listed.last.timeSlot, '10:00');
   });
 
+  test('cancel marks the appointment and keeps it in the list', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    final booked = await repository.book(appointment());
+
+    final cancelled = await repository.cancel(booked.confirmationCode!);
+    expect(cancelled, isNotNull);
+    expect(cancelled!.isCancelled, isTrue);
+
+    final listed = await repository.listAppointments();
+    expect(listed, hasLength(1));
+    expect(listed.single.cancelledAt, isNotNull);
+    expect(listed.single.confirmationCode, booked.confirmationCode);
+  });
+
+  test('cancelling an unknown code changes nothing', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    await repository.book(appointment());
+
+    expect(await repository.cancel('000000'), isNull);
+    final listed = await repository.listAppointments();
+    expect(listed.single.isCancelled, isFalse);
+  });
+
   test('a corrupted store reads as empty instead of throwing', () async {
     SharedPreferences.setMockInitialValues({'khedma_appointments': '{nope'});
     final repository = LocalAppointmentRepository(

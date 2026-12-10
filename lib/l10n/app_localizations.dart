@@ -373,6 +373,54 @@ abstract class AppLocalizations {
   /// In ar, this message translates to:
   /// **'عرض مواعيدي'**
   String get viewMyAppointments;
+
+  /// No description provided for @cancelAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الموعد'**
+  String get cancelAppointment;
+
+  /// No description provided for @cancelAppointmentTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'إلغاء الموعد؟'**
+  String get cancelAppointmentTitle;
+
+  /// No description provided for @cancelAppointmentBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا يمكن التراجع عن الإلغاء. يمكنك حجز موعد جديد في أي وقت.'**
+  String get cancelAppointmentBody;
+
+  /// No description provided for @keepAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتفظ بالموعد'**
+  String get keepAppointment;
+
+  /// No description provided for @confirmCancelAppointment.
+  ///
+  /// In ar, this message translates to:
+  /// **'نعم، ألغِ الموعد'**
+  String get confirmCancelAppointment;
+
+  /// No description provided for @cancelledAppointmentsLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'مواعيد ملغاة'**
+  String get cancelledAppointmentsLabel;
+
+  /// No description provided for @statusCancelled.
+  ///
+  /// In ar, this message translates to:
+  /// **'ملغى'**
+  String get statusCancelled;
+
+  /// No description provided for @appointmentCancelledMessage.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم إلغاء الموعد'**
+  String get appointmentCancelledMessage;
 }
 
 class _AppLocalizationsDelegate

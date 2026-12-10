@@ -10,6 +10,7 @@ final class ServiceAppointment {
     required this.timeSlot,
     this.confirmationCode,
     this.bookedAt,
+    this.cancelledAt,
   });
 
   final String serviceId;
@@ -24,12 +25,18 @@ final class ServiceAppointment {
   final String? confirmationCode;
   final DateTime? bookedAt;
 
+  /// When the citizen cancelled; null while the appointment stands.
+  final DateTime? cancelledAt;
+
+  bool get isCancelled => cancelledAt != null;
+
   static const officeIds = ['cairo', 'giza', 'alexandria'];
   static const timeSlots = ['09:00', '10:00', '11:00', '12:00', '13:00'];
 
   ServiceAppointment copyWith({
     String? Function()? confirmationCode,
     DateTime? Function()? bookedAt,
+    DateTime? Function()? cancelledAt,
   }) {
     return ServiceAppointment(
       serviceId: serviceId,
@@ -40,6 +47,7 @@ final class ServiceAppointment {
           ? confirmationCode()
           : this.confirmationCode,
       bookedAt: bookedAt != null ? bookedAt() : this.bookedAt,
+      cancelledAt: cancelledAt != null ? cancelledAt() : this.cancelledAt,
     );
   }
 
@@ -50,6 +58,7 @@ final class ServiceAppointment {
     'timeSlot': timeSlot,
     if (confirmationCode != null) 'confirmationCode': confirmationCode,
     if (bookedAt != null) 'bookedAt': bookedAt!.toIso8601String(),
+    if (cancelledAt != null) 'cancelledAt': cancelledAt!.toIso8601String(),
   };
 
   factory ServiceAppointment.fromJson(Map<String, dynamic> json) {
@@ -62,6 +71,9 @@ final class ServiceAppointment {
       bookedAt: json['bookedAt'] == null
           ? null
           : DateTime.parse(json['bookedAt'] as String),
+      cancelledAt: json['cancelledAt'] == null
+          ? null
+          : DateTime.parse(json['cancelledAt'] as String),
     );
   }
 }

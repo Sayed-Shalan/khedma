@@ -156,4 +156,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewMyAppointments => 'View my appointments';
+
+  @override
+  String get cancelAppointment => 'Cancel appointment';
+
+  @override
+  String get cancelAppointmentTitle => 'Cancel this appointment?';
+
+  @override
+  String get cancelAppointmentBody =>
+      'This cannot be undone. You can book a new appointment at any time.';
+
+  @override
+  String get keepAppointment => 'Keep it';
+
+  @override
+  String get confirmCancelAppointment => 'Yes, cancel it';
+
+  @override
+  String get cancelledAppointmentsLabel => 'Cancelled';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get appointmentCancelledMessage => 'Appointment cancelled';
 }

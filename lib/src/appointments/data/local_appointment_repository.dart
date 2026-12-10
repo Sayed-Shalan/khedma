@@ -56,6 +56,26 @@ class LocalAppointmentRepository implements AppointmentRepository {
     return booked;
   }
 
+  @override
+  Future<ServiceAppointment?> cancel(String confirmationCode) async {
+    final appointments = await listAppointments();
+    final index = appointments.indexWhere(
+      (a) => a.confirmationCode == confirmationCode,
+    );
+    if (index == -1) return null;
+    final cancelled = appointments[index].copyWith(
+      cancelledAt: () => DateTime.now(),
+    );
+    final updated = [...appointments];
+    updated[index] = cancelled;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _key,
+      jsonEncode([for (final a in updated) a.toJson()]),
+    );
+    return cancelled;
+  }
+
   /// Six-digit confirmation code, shown at the office door.
   String _generateCode() => (_random.nextInt(900000) + 100000).toString();
 }
