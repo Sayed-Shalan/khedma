@@ -6,12 +6,15 @@ import 'package:khedma/src/application/data/local_application_repository.dart';
 import 'package:khedma/src/application/data/providers.dart';
 import 'package:khedma/src/catalog/data/fake_service_repository.dart';
 import 'package:khedma/src/catalog/data/providers.dart';
+import 'package:khedma/src/core/prefs/prefs_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Accessibility audit: every primary screen must pass Flutter's
 /// accessibility guidelines in both locales, and must not overflow at
 /// 2x text scale. These tests are the regression net for the project's
 /// accessibility-first claim.
+late SharedPreferences prefs;
+
 Widget buildSubject({Locale locale = const Locale('ar')}) {
   return ProviderScope(
     overrides: [
@@ -21,6 +24,7 @@ Widget buildSubject({Locale locale = const Locale('ar')}) {
       applicationRepositoryProvider.overrideWithValue(
         LocalApplicationRepository(submissionLatency: Duration.zero),
       ),
+      sharedPreferencesProvider.overrideWithValue(prefs),
     ],
     child: KhedmaApp(localeOverride: locale),
   );
@@ -34,6 +38,11 @@ Future<void> expectAccessible(WidgetTester tester) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
 
   group('catalog screen', () {
     for (final locale in const [Locale('ar'), Locale('en')]) {
