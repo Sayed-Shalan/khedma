@@ -4,19 +4,66 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:khedma/src/app.dart';
 import 'package:khedma/src/catalog/data/fake_service_repository.dart';
 import 'package:khedma/src/catalog/data/providers.dart';
+import 'package:khedma/src/core/l10n/locale_controller.dart';
+import 'package:khedma/src/core/prefs/prefs_providers.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+late SharedPreferences prefs;
+
+List<Override> overrides() => [
+  serviceRepositoryProvider.overrideWithValue(
+    FakeServiceRepository(latency: Duration.zero),
+  ),
+  sharedPreferencesProvider.overrideWithValue(prefs),
+];
 
 Widget buildSubject({Locale locale = const Locale('ar')}) {
   return ProviderScope(
-    overrides: [
-      serviceRepositoryProvider.overrideWithValue(
-        FakeServiceRepository(latency: Duration.zero),
-      ),
-    ],
+    overrides: overrides(),
     child: KhedmaApp(localeOverride: locale),
   );
 }
 
+/// The app as it starts in production: no pinned locale, so it uses whatever
+/// the citizen last chose.
+Widget buildUnpinned() {
+  return ProviderScope(overrides: overrides(), child: const KhedmaApp());
+}
+
 void main() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
+
+  testWidgets('a chosen language survives a relaunch', (tester) async {
+    // Arabic is the app's default; the point of this test is what happens
+    // after the citizen picks the other language.
+    await prefs.setString(LocaleController.prefsKey, 'ar');
+    await tester.pumpWidget(buildUnpinned());
+    await tester.pumpAndSettle();
+    expect(find.text('الخدمات الحكومية'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.language));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Government services'), findsOneWidget);
+    expect(prefs.getString(LocaleController.prefsKey), 'en');
+    final direction = tester.widget<Directionality>(
+      find.byType(Directionality).first,
+    );
+    expect(direction.textDirection, TextDirection.ltr);
+
+    // A relaunch reads the stored choice on the first frame instead of
+    // starting in Arabic and flipping.
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(buildUnpinned());
+    await tester.pumpAndSettle();
+    expect(find.text('Government services'), findsOneWidget);
+  });
+
   testWidgets('defaults to an RTL Arabic layout', (tester) async {
     await tester.pumpWidget(buildSubject());
     await tester.pumpAndSettle();

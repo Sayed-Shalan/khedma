@@ -12,6 +12,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get appTitle => 'خدمة';
 
   @override
+  String get languageMenuLabel => 'اللغة';
+
+  @override
+  String get languageSystem => 'لغة الجهاز';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get catalogTitle => 'الخدمات الحكومية';
 
   @override

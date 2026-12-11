@@ -104,6 +104,30 @@ abstract class AppLocalizations {
   /// **'خدمة'**
   String get appTitle;
 
+  /// No description provided for @languageMenuLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'اللغة'**
+  String get languageMenuLabel;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In ar, this message translates to:
+  /// **'لغة الجهاز'**
+  String get languageSystem;
+
+  /// No description provided for @languageArabic.
+  ///
+  /// In ar, this message translates to:
+  /// **'العربية'**
+  String get languageArabic;
+
+  /// No description provided for @languageEnglish.
+  ///
+  /// In ar, this message translates to:
+  /// **'English'**
+  String get languageEnglish;
+
   /// No description provided for @catalogTitle.
   ///
   /// In ar, this message translates to:

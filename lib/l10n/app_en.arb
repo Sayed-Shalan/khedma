@@ -1,6 +1,11 @@
 {
   "@@locale": "en",
   "appTitle": "Khedma",
+  "languageMenuLabel": "Language",
+  "languageSystem": "Device language",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+
   "catalogTitle": "Government services",
   "searchHint": "Search for a service",
   "feeLabel": "Fee",

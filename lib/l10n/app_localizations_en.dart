@@ -12,6 +12,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Khedma';
 
   @override
+  String get languageMenuLabel => 'Language';
+
+  @override
+  String get languageSystem => 'Device language';
+
+  @override
+  String get languageArabic => 'العربية';
+
+  @override
+  String get languageEnglish => 'English';
+
+  @override
   String get catalogTitle => 'Government services';
 
   @override

@@ -1,6 +1,11 @@
 {
   "@@locale": "ar",
   "appTitle": "خدمة",
+  "languageMenuLabel": "اللغة",
+  "languageSystem": "لغة الجهاز",
+  "languageArabic": "العربية",
+  "languageEnglish": "English",
+
   "catalogTitle": "الخدمات الحكومية",
   "searchHint": "ابحث عن خدمة",
   "feeLabel": "الرسوم",

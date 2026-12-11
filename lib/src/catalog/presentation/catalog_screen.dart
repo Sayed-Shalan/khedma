@@ -3,6 +3,7 @@ import 'package:khedma/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../application/presentation/my_applications_screen.dart';
+import '../../core/l10n/locale_controller.dart';
 import '../../appointments/presentation/my_appointments_screen.dart';
 import '../data/providers.dart';
 import '../domain/gov_service.dart';
@@ -21,6 +22,7 @@ class CatalogScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l10n.catalogTitle),
         actions: [
+          const _LanguageMenu(),
           IconButton(
             icon: const Icon(Icons.event_available_outlined),
             tooltip: l10n.myAppointmentsTitle,
@@ -80,6 +82,49 @@ class CatalogScreen extends ConsumerWidget {
     );
   }
 }
+
+/// The language switch. Khedma is Arabic-first, so this is a choice between
+/// two first-class languages, not a translation toggle: both render the whole
+/// shell in their own direction.
+///
+/// A null-valued `PopupMenuItem` never fires `onSelected` (popups treat null as
+/// "dismissed"), so "follow the device" travels through a sentinel value.
+class _LanguageMenu extends ConsumerWidget {
+  const _LanguageMenu();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    return PopupMenuButton<_LanguageChoice>(
+      icon: const Icon(Icons.language),
+      tooltip: l10n.languageMenuLabel,
+      onSelected: (choice) {
+        final locale = switch (choice) {
+          _LanguageChoice.system => null,
+          _LanguageChoice.arabic => const Locale('ar'),
+          _LanguageChoice.english => const Locale('en'),
+        };
+        ref.read(localeControllerProvider.notifier).setLocale(locale);
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem<_LanguageChoice>(
+          value: _LanguageChoice.system,
+          child: Text(l10n.languageSystem),
+        ),
+        PopupMenuItem<_LanguageChoice>(
+          value: _LanguageChoice.arabic,
+          child: Text(l10n.languageArabic),
+        ),
+        PopupMenuItem<_LanguageChoice>(
+          value: _LanguageChoice.english,
+          child: Text(l10n.languageEnglish),
+        ),
+      ],
+    );
+  }
+}
+
+enum _LanguageChoice { system, arabic, english }
 
 class _ServiceCard extends StatelessWidget {
   const _ServiceCard({required this.service});
