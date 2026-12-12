@@ -7,6 +7,7 @@ import '../../core/l10n/locale_controller.dart';
 import '../../appointments/presentation/my_appointments_screen.dart';
 import '../data/providers.dart';
 import '../domain/gov_service.dart';
+import '../domain/service_category.dart';
 import 'money_format.dart';
 import 'service_detail_screen.dart';
 
@@ -64,6 +65,7 @@ class CatalogScreen extends ConsumerWidget {
               ),
             ),
           ),
+          const _CategoryFilters(),
           Expanded(
             child: catalog.when(
               loading: () => const Center(child: CircularProgressIndicator()),
@@ -125,6 +127,60 @@ class _LanguageMenu extends ConsumerWidget {
 }
 
 enum _LanguageChoice { system, arabic, english }
+
+/// Category chips: "All" plus one per known category.
+///
+/// A horizontally scrolling row rather than a menu, because a citizen scanning
+/// the catalogue should see the available groupings without opening anything.
+/// Each chip is a real `FilterChip`, so its selected state is announced and its
+/// tap target meets the minimum size on its own.
+class _CategoryFilters extends ConsumerWidget {
+  const _CategoryFilters();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final selected = ref.watch(selectedCategoryProvider);
+    final notifier = ref.read(selectedCategoryProvider.notifier);
+
+    String labelFor(ServiceCategory category) => switch (category) {
+      ServiceCategory.civilStatus => l10n.categoryCivilStatus,
+      ServiceCategory.health => l10n.categoryHealth,
+      ServiceCategory.traffic => l10n.categoryTraffic,
+      ServiceCategory.business => l10n.categoryBusiness,
+      ServiceCategory.realEstate => l10n.categoryRealEstate,
+      ServiceCategory.social => l10n.categorySocial,
+    };
+
+    return SizedBox(
+      height: 56,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(end: 8),
+            child: FilterChip(
+              label: Text(l10n.categoryAll),
+              selected: selected == null,
+              onSelected: (_) => notifier.state = null,
+            ),
+          ),
+          for (final category in ServiceCategory.values)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 8),
+              child: FilterChip(
+                label: Text(labelFor(category)),
+                selected: selected == category,
+                onSelected: (isSelected) =>
+                    notifier.state = isSelected ? category : null,
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 class _ServiceCard extends StatelessWidget {
   const _ServiceCard({required this.service});

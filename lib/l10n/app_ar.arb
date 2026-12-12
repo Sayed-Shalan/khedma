@@ -6,6 +6,14 @@
   "languageArabic": "العربية",
   "languageEnglish": "English",
 
+  "categoryAll": "الكل",
+  "categoryCivilStatus": "الأحوال المدنية",
+  "categoryHealth": "الصحة",
+  "categoryTraffic": "المرور",
+  "categoryBusiness": "الأعمال",
+  "categoryRealEstate": "الشهر العقاري",
+  "categorySocial": "التضامن الاجتماعي",
+
   "catalogTitle": "الخدمات الحكومية",
   "searchHint": "ابحث عن خدمة",
   "feeLabel": "الرسوم",

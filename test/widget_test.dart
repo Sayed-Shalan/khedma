@@ -64,6 +64,49 @@ void main() {
     expect(find.text('Government services'), findsOneWidget);
   });
 
+  testWidgets('narrows the catalogue to the chosen category', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilterChip, 'الصحة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('بطاقة التأمين الصحي الشامل'), findsOneWidget);
+    expect(find.text('تجديد جواز السفر'), findsNothing);
+    expect(find.text('الاستعلام عن المعاش'), findsNothing);
+
+    // "All" is the way back, and it is selected again.
+    await tester.tap(find.widgetWithText(FilterChip, 'الكل'));
+    await tester.pumpAndSettle();
+    expect(find.text('تجديد جواز السفر'), findsOneWidget);
+    expect(find.text('الاستعلام عن المعاش'), findsOneWidget);
+  });
+
+  testWidgets('a category and a search narrow together', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'بطاقة');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilterChip, 'الأحوال المدنية'));
+    await tester.pumpAndSettle();
+
+    // The national ID card matches both the query and the category; the
+    // health card matches the query but not the category.
+    expect(find.text('إصدار بطاقة الرقم القومي'), findsOneWidget);
+    expect(find.text('بطاقة التأمين الصحي الشامل'), findsNothing);
+  });
+
   testWidgets('defaults to an RTL Arabic layout', (tester) async {
     await tester.pumpWidget(buildSubject());
     await tester.pumpAndSettle();

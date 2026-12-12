@@ -24,6 +24,27 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
+  String get categoryAll => 'الكل';
+
+  @override
+  String get categoryCivilStatus => 'الأحوال المدنية';
+
+  @override
+  String get categoryHealth => 'الصحة';
+
+  @override
+  String get categoryTraffic => 'المرور';
+
+  @override
+  String get categoryBusiness => 'الأعمال';
+
+  @override
+  String get categoryRealEstate => 'الشهر العقاري';
+
+  @override
+  String get categorySocial => 'التضامن الاجتماعي';
+
+  @override
   String get catalogTitle => 'الخدمات الحكومية';
 
   @override

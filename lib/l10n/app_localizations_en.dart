@@ -24,6 +24,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageEnglish => 'English';
 
   @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categoryCivilStatus => 'Civil status';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categoryTraffic => 'Traffic';
+
+  @override
+  String get categoryBusiness => 'Business';
+
+  @override
+  String get categoryRealEstate => 'Real estate';
+
+  @override
+  String get categorySocial => 'Social';
+
+  @override
   String get catalogTitle => 'Government services';
 
   @override
