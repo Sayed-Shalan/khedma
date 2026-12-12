@@ -128,6 +128,48 @@ abstract class AppLocalizations {
   /// **'English'**
   String get languageEnglish;
 
+  /// No description provided for @categoryAll.
+  ///
+  /// In ar, this message translates to:
+  /// **'الكل'**
+  String get categoryAll;
+
+  /// No description provided for @categoryCivilStatus.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأحوال المدنية'**
+  String get categoryCivilStatus;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In ar, this message translates to:
+  /// **'الصحة'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryTraffic.
+  ///
+  /// In ar, this message translates to:
+  /// **'المرور'**
+  String get categoryTraffic;
+
+  /// No description provided for @categoryBusiness.
+  ///
+  /// In ar, this message translates to:
+  /// **'الأعمال'**
+  String get categoryBusiness;
+
+  /// No description provided for @categoryRealEstate.
+  ///
+  /// In ar, this message translates to:
+  /// **'الشهر العقاري'**
+  String get categoryRealEstate;
+
+  /// No description provided for @categorySocial.
+  ///
+  /// In ar, this message translates to:
+  /// **'التضامن الاجتماعي'**
+  String get categorySocial;
+
   /// No description provided for @catalogTitle.
   ///
   /// In ar, this message translates to:

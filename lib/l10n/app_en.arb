@@ -6,6 +6,14 @@
   "languageArabic": "العربية",
   "languageEnglish": "English",
 
+  "categoryAll": "All",
+  "categoryCivilStatus": "Civil status",
+  "categoryHealth": "Health",
+  "categoryTraffic": "Traffic",
+  "categoryBusiness": "Business",
+  "categoryRealEstate": "Real estate",
+  "categorySocial": "Social",
+
   "catalogTitle": "Government services",
   "searchHint": "Search for a service",
   "feeLabel": "Fee",
