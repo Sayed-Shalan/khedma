@@ -158,5 +158,30 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(find.text('الرقم القومي'), findsOneWidget);
     });
+
+    testWidgets('catalogue with category chips at 2x text scale', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: buildSubject(),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.byType(FilterChip), findsWidgets);
+      // The chips must stay usable at a large text size: the first one still
+      // takes a tap and the list behind it still renders.
+      await tester.tap(find.byType(FilterChip).first);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    });
   });
 }
