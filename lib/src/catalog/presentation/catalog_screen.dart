@@ -152,11 +152,14 @@ class _CategoryFilters extends ConsumerWidget {
       ServiceCategory.social => l10n.categorySocial,
     };
 
-    return SizedBox(
-      height: 56,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16),
+    // The row sizes to its content instead of a fixed height: a chip at 2x
+    // text is taller than one at 1x, and a fixed box would clip it rather than
+    // let the row grow. Scrolling is horizontal, so the row still cannot widen
+    // the screen.
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
         children: [
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
