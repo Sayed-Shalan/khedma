@@ -33,4 +33,34 @@ void main() {
     final results = await repository.search('nonexistent');
     expect(results, isEmpty);
   });
+
+  group('search folds the spellings of Arabic', () {
+    test('a query without the hamza finds the hamza spelling', () async {
+      final results = await repository.search('اصدار');
+      expect(results.map((s) => s.id), contains('national-id'));
+    });
+
+    test('a query with the hamza still finds it', () async {
+      final results = await repository.search('إصدار');
+      expect(results.map((s) => s.id), contains('national-id'));
+    });
+
+    test('taa marbuta typed as haa still matches', () async {
+      final results = await repository.search('بطاقه');
+      expect(
+        results.map((s) => s.id),
+        containsAll(['national-id', 'health-insurance-card']),
+      );
+    });
+
+    test('a word typed without its hamza matches the content', () async {
+      final results = await repository.search('تامين');
+      expect(results.map((s) => s.id), ['health-insurance-card']);
+    });
+
+    test('diacritics in the query are ignored', () async {
+      final results = await repository.search('جَوَاز');
+      expect(results.map((s) => s.id), ['passport-renewal']);
+    });
+  });
 }
