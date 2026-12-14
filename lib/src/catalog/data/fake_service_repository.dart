@@ -1,4 +1,5 @@
 import '../domain/gov_service.dart';
+import '../domain/search_text.dart';
 import '../domain/service_repository.dart';
 
 /// In-memory catalog with realistic Egyptian services.
@@ -163,14 +164,17 @@ class FakeServiceRepository implements ServiceRepository {
 
   @override
   Future<List<GovService>> search(String query) async {
-    final trimmed = query.trim().toLowerCase();
+    // Both sides are folded, so "احوال" finds "الأحوال" and "تامين" finds
+    // "التأمين": the spelling a citizen types is rarely the spelling the
+    // content uses.
+    final needle = normalizeForSearch(query);
     final all = await listServices();
-    if (trimmed.isEmpty) return all;
+    if (needle.isEmpty) return all;
     return all
         .where(
           (service) =>
-              service.nameAr.contains(trimmed) ||
-              service.nameEn.toLowerCase().contains(trimmed),
+              normalizeForSearch(service.nameAr).contains(needle) ||
+              normalizeForSearch(service.nameEn).contains(needle),
         )
         .toList(growable: false);
   }
