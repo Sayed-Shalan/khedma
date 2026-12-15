@@ -84,6 +84,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noResults => 'لا توجد خدمات مطابقة';
 
   @override
+  String get noResultsHint =>
+      'لا توجد خدمة مطابقة. جرّب كلمة أخرى أو أزل عوامل التصفية.';
+
+  @override
+  String get clearFilters => 'إزالة التصفية';
+
+  @override
   String currencyEgp(String amount) {
     return '$amount جنيه';
   }

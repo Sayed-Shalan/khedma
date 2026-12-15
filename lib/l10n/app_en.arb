@@ -30,6 +30,8 @@
   "freeOfCharge": "Free",
   "openServiceHint": "Open service details",
   "noResults": "No matching services",
+  "noResultsHint": "No service matches that search. Try another word, or clear the filters.",
+  "clearFilters": "Clear filters",
   "currencyEgp": "EGP {amount}",
   "@currencyEgp": {
     "placeholders": {
