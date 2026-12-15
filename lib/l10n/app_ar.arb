@@ -30,6 +30,8 @@
   "freeOfCharge": "مجانًا",
   "openServiceHint": "افتح تفاصيل الخدمة",
   "noResults": "لا توجد خدمات مطابقة",
+  "noResultsHint": "لا توجد خدمة مطابقة. جرّب كلمة أخرى أو أزل عوامل التصفية.",
+  "clearFilters": "إزالة التصفية",
   "currencyEgp": "{amount} جنيه",
   "@currencyEgp": {
     "placeholders": {

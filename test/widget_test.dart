@@ -107,6 +107,38 @@ void main() {
     expect(find.text('بطاقة التأمين الصحي الشامل'), findsNothing);
   });
 
+  testWidgets('an empty result explains itself and clears the filters', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1080, 3200);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    await tester.enterText(find.byType(TextField), 'مفيش');
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilterChip, 'الصحة'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('لا توجد خدمات مطابقة'), findsOneWidget);
+    expect(
+      find.text('لا توجد خدمة مطابقة. جرّب كلمة أخرى أو أزل عوامل التصفية.'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.text('إزالة التصفية'));
+    await tester.pumpAndSettle();
+
+    // The list is back, the box is empty and "All" is selected again.
+    expect(find.text('تجديد جواز السفر'), findsOneWidget);
+    expect(find.text('مفيش'), findsNothing);
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.controller?.text, isEmpty);
+  });
+
   testWidgets('defaults to an RTL Arabic layout', (tester) async {
     await tester.pumpWidget(buildSubject());
     await tester.pumpAndSettle();

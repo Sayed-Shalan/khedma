@@ -18,6 +18,9 @@ class CatalogScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final catalog = ref.watch(catalogProvider);
+    final hasFilters =
+        ref.watch(searchQueryProvider).isNotEmpty ||
+        ref.watch(selectedCategoryProvider) != null;
 
     return Scaffold(
       appBar: AppBar(
@@ -46,32 +49,14 @@ class CatalogScreen extends ConsumerWidget {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Semantics(
-              textField: true,
-              label: l10n.searchHint,
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: l10n.searchHint,
-                  prefixIcon: Icon(
-                    Icons.search,
-                    semanticLabel: l10n.searchHint,
-                  ),
-                  border: const OutlineInputBorder(),
-                ),
-                onChanged: (value) =>
-                    ref.read(searchQueryProvider.notifier).state = value,
-              ),
-            ),
-          ),
+          const _SearchField(),
           const _CategoryFilters(),
           Expanded(
             child: catalog.when(
               loading: () => const Center(child: CircularProgressIndicator()),
               error: (error, _) => Center(child: Text('$error')),
               data: (services) => services.isEmpty
-                  ? Center(child: Text(l10n.noResults))
+                  ? _EmptyResults(hasFilters: hasFilters)
                   : ListView.builder(
                       itemCount: services.length,
                       itemBuilder: (context, index) =>
@@ -127,6 +112,103 @@ class _LanguageMenu extends ConsumerWidget {
 }
 
 enum _LanguageChoice { system, arabic, english }
+
+/// The search field, with its text owned by the widget and its value mirrored
+/// into a provider. The controller is what lets "clear filters" empty the box:
+/// a field driven only by `onChanged` has no way to be cleared from outside.
+class _SearchField extends ConsumerStatefulWidget {
+  const _SearchField();
+
+  @override
+  ConsumerState<_SearchField> createState() => _SearchFieldState();
+}
+
+class _SearchFieldState extends ConsumerState<_SearchField> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    ref.listen<String>(searchQueryProvider, (previous, next) {
+      if (next.isEmpty && _controller.text.isNotEmpty) {
+        _controller.clear();
+      }
+    });
+    return Padding(
+      padding: const EdgeInsets.all(16),
+      child: Semantics(
+        textField: true,
+        label: l10n.searchHint,
+        child: TextField(
+          controller: _controller,
+          decoration: InputDecoration(
+            hintText: l10n.searchHint,
+            prefixIcon: Icon(Icons.search, semanticLabel: l10n.searchHint),
+            border: const OutlineInputBorder(),
+          ),
+          onChanged: (value) =>
+              ref.read(searchQueryProvider.notifier).state = value,
+        ),
+      ),
+    );
+  }
+}
+
+/// What the catalogue shows when nothing matches.
+///
+/// A bare "no results" leaves a citizen guessing whether the app is broken or
+/// their filters are too narrow, so the empty state says which and offers the
+/// way out: one button that clears the search and the category together.
+class _EmptyResults extends ConsumerWidget {
+  const _EmptyResults({required this.hasFilters});
+
+  final bool hasFilters;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.search_off, size: 48, color: theme.colorScheme.outline),
+            const SizedBox(height: 12),
+            Text(
+              l10n.noResults,
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+            if (hasFilters) ...[
+              const SizedBox(height: 8),
+              Text(
+                l10n.noResultsHint,
+                style: theme.textTheme.bodyMedium,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () {
+                  ref.read(searchQueryProvider.notifier).state = '';
+                  ref.read(selectedCategoryProvider.notifier).state = null;
+                },
+                child: Text(l10n.clearFilters),
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
 
 /// Category chips: "All" plus one per known category.
 ///

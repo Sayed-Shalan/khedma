@@ -81,6 +81,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noResults => 'No matching services';
 
   @override
+  String get noResultsHint =>
+      'No service matches that search. Try another word, or clear the filters.';
+
+  @override
+  String get clearFilters => 'Clear filters';
+
+  @override
   String currencyEgp(String amount) {
     return 'EGP $amount';
   }

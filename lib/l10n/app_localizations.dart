@@ -224,6 +224,18 @@ abstract class AppLocalizations {
   /// **'لا توجد خدمات مطابقة'**
   String get noResults;
 
+  /// No description provided for @noResultsHint.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا توجد خدمة مطابقة. جرّب كلمة أخرى أو أزل عوامل التصفية.'**
+  String get noResultsHint;
+
+  /// No description provided for @clearFilters.
+  ///
+  /// In ar, this message translates to:
+  /// **'إزالة التصفية'**
+  String get clearFilters;
+
   /// No description provided for @currencyEgp.
   ///
   /// In ar, this message translates to:
