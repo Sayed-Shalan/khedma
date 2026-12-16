@@ -141,6 +141,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myApplicationsTitle => 'My applications';
 
   @override
+  String get applicationDetailTitle => 'Application details';
+
+  @override
+  String get copyReference => 'Copy reference number';
+
+  @override
+  String get referenceCopied => 'Reference number copied';
+
+  @override
+  String get submittedDetailsTitle => 'What you submitted';
+
+  @override
+  String get nextStepLabel => 'Next step';
+
+  @override
+  String nextStepBody(String phone) {
+    return 'The office reviews this application and sends the decision to $phone.';
+  }
+
+  @override
   String get noApplicationsYet => 'No applications submitted yet';
 
   @override

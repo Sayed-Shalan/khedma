@@ -338,6 +338,42 @@ abstract class AppLocalizations {
   /// **'طلباتي'**
   String get myApplicationsTitle;
 
+  /// No description provided for @applicationDetailTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'تفاصيل الطلب'**
+  String get applicationDetailTitle;
+
+  /// No description provided for @copyReference.
+  ///
+  /// In ar, this message translates to:
+  /// **'نسخ رقم الطلب'**
+  String get copyReference;
+
+  /// No description provided for @referenceCopied.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم نسخ رقم الطلب'**
+  String get referenceCopied;
+
+  /// No description provided for @submittedDetailsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'البيانات المُرسلة'**
+  String get submittedDetailsTitle;
+
+  /// No description provided for @nextStepLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'الخطوة التالية'**
+  String get nextStepLabel;
+
+  /// No description provided for @nextStepBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'يراجع المكتب الطلب ويُرسل القرار إلى {phone}.'**
+  String nextStepBody(String phone);
+
   /// No description provided for @noApplicationsYet.
   ///
   /// In ar, this message translates to:

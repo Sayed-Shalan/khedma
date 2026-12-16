@@ -144,6 +144,26 @@ class AppLocalizationsAr extends AppLocalizations {
   String get myApplicationsTitle => 'طلباتي';
 
   @override
+  String get applicationDetailTitle => 'تفاصيل الطلب';
+
+  @override
+  String get copyReference => 'نسخ رقم الطلب';
+
+  @override
+  String get referenceCopied => 'تم نسخ رقم الطلب';
+
+  @override
+  String get submittedDetailsTitle => 'البيانات المُرسلة';
+
+  @override
+  String get nextStepLabel => 'الخطوة التالية';
+
+  @override
+  String nextStepBody(String phone) {
+    return 'يراجع المكتب الطلب ويُرسل القرار إلى $phone.';
+  }
+
+  @override
   String get noApplicationsYet => 'لم تقدم أي طلبات بعد';
 
   @override

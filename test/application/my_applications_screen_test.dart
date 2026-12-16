@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:khedma/l10n/app_localizations.dart';
@@ -31,6 +32,16 @@ Widget buildSubject() {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() {
+    // Copying the reference goes through the platform channel; a widget test
+    // has to answer it, or the confirmation never arrives.
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          SystemChannels.platform,
+          (call) async => null,
+        );
+  });
+
   testWidgets('lists submitted applications with reference and status', (
     tester,
   ) async {
@@ -46,6 +57,38 @@ void main() {
     expect(find.text('تجديد جواز السفر'), findsOneWidget);
     expect(find.textContaining('20261204-123456'), findsOneWidget);
     expect(find.text('قيد المراجعة'), findsOneWidget);
+  });
+
+  testWidgets('opens the submitted details from a tracked application', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'khedma_submissions':
+          '[{"serviceId":"passport-renewal","fullName":"سيد شعلان","nationalId":"29501011234567","phone":"01120207774","status":"submitted","referenceNumber":"20261204-123456","submittedAt":"2026-12-04T08:00:00.000Z"}]',
+    });
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('تجديد جواز السفر'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('تفاصيل الطلب'), findsOneWidget);
+    expect(find.text('20261204-123456'), findsOneWidget);
+    // The national ID is partly hidden: recognisable, not a full copy.
+    expect(find.text('2950101••••4567'), findsOneWidget);
+    expect(find.text('01120207774'), findsWidgets);
+    expect(
+      find.textContaining('يراجع المكتب الطلب ويُرسل القرار إلى'),
+      findsOneWidget,
+    );
+
+    await tester.tap(find.byTooltip('نسخ رقم الطلب'));
+    // The copy goes through a platform channel, so the snackbar arrives a
+    // microtask after the tap.
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.text('تم نسخ رقم الطلب'), findsOneWidget);
   });
 
   testWidgets('shows an empty state before any submission', (tester) async {

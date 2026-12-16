@@ -56,6 +56,15 @@
   "draftRestoredMessage": "استعدنا مسودتك السابقة",
   "serviceLabel": "الخدمة",
   "myApplicationsTitle": "طلباتي",
+  "applicationDetailTitle": "تفاصيل الطلب",
+  "copyReference": "نسخ رقم الطلب",
+  "referenceCopied": "تم نسخ رقم الطلب",
+  "submittedDetailsTitle": "البيانات المُرسلة",
+  "nextStepLabel": "الخطوة التالية",
+  "nextStepBody": "يراجع المكتب الطلب ويُرسل القرار إلى {phone}.",
+  "@nextStepBody": {
+    "placeholders": {"phone": {"type": "String"}}
+  },
   "noApplicationsYet": "لم تقدم أي طلبات بعد",
   "submittedOnLabel": "تاريخ التقديم",
   "statusUnderReview": "قيد المراجعة",
