@@ -7,6 +7,7 @@ import '../../catalog/data/providers.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
 import '../domain/service_application.dart';
+import 'application_detail_screen.dart';
 
 /// Loads the citizen's submitted applications.
 final submissionsProvider = FutureProvider<List<ServiceApplication>>((ref) {
@@ -65,35 +66,55 @@ class _ApplicationCard extends StatelessWidget {
     final submitted = application.submittedAt == null
         ? null
         : formatDate(application.submittedAt!, locale.languageCode);
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(name, style: theme.textTheme.titleMedium),
-            const SizedBox(height: 8),
-            Text(
-              '${l10n.referenceNumberLabel}: '
-              '${application.referenceNumber ?? '-'}',
-              style: theme.textTheme.bodyLarge?.copyWith(
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
+    void open() => Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) =>
+            ApplicationDetailScreen(application: application, service: service),
+      ),
+    );
+
+    return Semantics(
+      button: true,
+      label:
+          '$name. ${l10n.referenceNumberLabel}: '
+          '${application.referenceNumber ?? '-'}. ${l10n.statusUnderReview}',
+      onTap: open,
+      child: Card(
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: InkWell(
+          // The card announces itself as one labeled button above; the inner
+          // tap target must not add a second, unlabeled node.
+          excludeFromSemantics: true,
+          onTap: open,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, style: theme.textTheme.titleMedium),
+                const SizedBox(height: 8),
+                Text(
+                  '${l10n.referenceNumberLabel}: '
+                  '${application.referenceNumber ?? '-'}',
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
+                if (submitted != null) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '${l10n.submittedOnLabel}: $submitted',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                const SizedBox(height: 8),
+                Chip(
+                  label: Text(l10n.statusUnderReview),
+                  visualDensity: VisualDensity.compact,
+                ),
+              ],
             ),
-            if (submitted != null) ...[
-              const SizedBox(height: 4),
-              Text(
-                '${l10n.submittedOnLabel}: $submitted',
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-            const SizedBox(height: 8),
-            Chip(
-              label: Text(l10n.statusUnderReview),
-              visualDensity: VisualDensity.compact,
-            ),
-          ],
+          ),
         ),
       ),
     );
