@@ -24,6 +24,8 @@ import 'package:khedma/src/appointments/data/local_appointment_repository.dart';
 import 'package:khedma/src/appointments/data/providers.dart';
 import 'package:khedma/src/appointments/presentation/booking_screen.dart';
 import 'package:khedma/src/appointments/presentation/my_appointments_screen.dart';
+import 'package:khedma/src/application/domain/service_application.dart';
+import 'package:khedma/src/application/presentation/application_detail_screen.dart';
 import 'package:khedma/src/application/presentation/application_screen.dart';
 import 'package:khedma/src/catalog/data/fake_service_repository.dart';
 import 'package:khedma/src/catalog/data/providers.dart';
@@ -83,6 +85,16 @@ Widget subject(
     child: app(home, locale: locale),
   );
 }
+
+ServiceApplication sampleApplication() => ServiceApplication(
+  serviceId: 'passport-renewal',
+  fullName: 'سيد شعلان',
+  nationalId: '29501011234567',
+  phone: '01120207774',
+  status: ApplicationStatus.submitted,
+  referenceNumber: '20261216-482913',
+  submittedAt: DateTime.utc(2026, 12, 16, 8),
+);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -170,18 +182,108 @@ void main() {
     );
   });
 
-  testWidgets('my appointments (ar)', (tester) async {
-    // A Sunday: offices are closed on Fridays and Saturdays.
-    final soon = DateTime(2026, 12, 13);
+  /// The next Sunday: offices are closed on Fridays and Saturdays, and a
+  /// hard-coded date would put the sample appointment in the past within a
+  /// week and quietly turn the screenshot into an empty state.
+  DateTime nextSunday() {
+    var day = DateTime.now().add(const Duration(days: 1));
+    while (day.weekday != DateTime.sunday) {
+      day = day.add(const Duration(days: 1));
+    }
+    return DateTime(day.year, day.month, day.day);
+  }
+
+  void seedAppointment() {
+    final soon = nextSunday();
     SharedPreferences.setMockInitialValues({
       'khedma_appointments':
           '[{"serviceId":"passport-renewal","officeId":"cairo","day":"${soon.toIso8601String()}","timeSlot":"10:00","confirmationCode":"482913"}]',
     });
+  }
+
+  testWidgets('my appointments (ar)', (tester) async {
+    seedAppointment();
     await shoot(
       tester,
       const MyAppointmentsScreen(),
       'my_appointments_ar',
       catalog: await services(tester),
+    );
+  });
+
+  testWidgets('my appointments (en)', (tester) async {
+    seedAppointment();
+    await shoot(
+      tester,
+      const MyAppointmentsScreen(),
+      'my_appointments_en',
+      locale: const Locale('en'),
+      catalog: await services(tester),
+    );
+  });
+
+  testWidgets('catalog (en)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await shoot(
+      tester,
+      const CatalogScreen(),
+      'catalog_en',
+      locale: const Locale('en'),
+    );
+  });
+
+  testWidgets('service detail (en)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await shoot(
+      tester,
+      ServiceDetailScreen(service: await firstService(tester)),
+      'service_detail_en',
+      locale: const Locale('en'),
+    );
+  });
+
+  testWidgets('application form (en)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await shoot(
+      tester,
+      ApplicationScreen(service: await firstService(tester)),
+      'application_en',
+      locale: const Locale('en'),
+    );
+  });
+
+  testWidgets('appointment booking (en)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await shoot(
+      tester,
+      AppointmentBookingScreen(service: await firstService(tester)),
+      'booking_en',
+      locale: const Locale('en'),
+    );
+  });
+
+  testWidgets('application detail (ar)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await shoot(
+      tester,
+      ApplicationDetailScreen(
+        application: sampleApplication(),
+        service: await firstService(tester),
+      ),
+      'application_detail_ar',
+    );
+  });
+
+  testWidgets('application detail (en)', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await shoot(
+      tester,
+      ApplicationDetailScreen(
+        application: sampleApplication(),
+        service: await firstService(tester),
+      ),
+      'application_detail_en',
+      locale: const Locale('en'),
     );
   });
 }

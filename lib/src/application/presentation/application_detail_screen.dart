@@ -30,6 +30,15 @@ class ApplicationDetailScreen extends StatelessWidget {
         '${value.substring(value.length - 4)}';
   }
 
+  /// The masked ID as it should be shown.
+  ///
+  /// Digits are a weak-directional run and the bullets between them are
+  /// neutral, so inside an Arabic paragraph the bidi algorithm swaps the two
+  /// digit groups and the number reads backwards. An LTR isolate pins the
+  /// order without affecting the paragraph around it.
+  static String displayNationalId(String value) =>
+      '\u2066${maskNationalId(value)}\u2069';
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -105,7 +114,7 @@ class ApplicationDetailScreen extends StatelessWidget {
           _DetailRow(label: l10n.phoneLabel, value: application.phone),
           _DetailRow(
             label: l10n.nationalIdLabel,
-            value: maskNationalId(application.nationalId),
+            value: displayNationalId(application.nationalId),
           ),
           const Divider(height: 32),
           Text(l10n.nextStepLabel, style: theme.textTheme.titleSmall),

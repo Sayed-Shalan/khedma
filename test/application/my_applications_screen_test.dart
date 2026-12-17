@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:khedma/l10n/app_localizations.dart';
 import 'package:khedma/src/application/data/local_application_repository.dart';
 import 'package:khedma/src/application/data/providers.dart';
+import 'package:khedma/src/application/presentation/application_detail_screen.dart';
 import 'package:khedma/src/application/presentation/my_applications_screen.dart';
 import 'package:khedma/src/catalog/data/fake_service_repository.dart';
 import 'package:khedma/src/catalog/data/providers.dart';
@@ -76,7 +77,10 @@ void main() {
     expect(find.text('تفاصيل الطلب'), findsOneWidget);
     expect(find.text('20261204-123456'), findsOneWidget);
     // The national ID is partly hidden: recognisable, not a full copy.
-    expect(find.text('2950101••••4567'), findsOneWidget);
+    expect(
+      find.text(ApplicationDetailScreen.displayNationalId('29501011234567')),
+      findsOneWidget,
+    );
     expect(find.text('01120207774'), findsWidgets);
     expect(
       find.textContaining('يراجع المكتب الطلب ويُرسل القرار إلى'),

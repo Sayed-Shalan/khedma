@@ -45,7 +45,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get categorySocial => 'Social';
 
   @override
-  String get catalogTitle => 'Government services';
+  String get catalogTitle => 'Services';
 
   @override
   String get searchHint => 'Search for a service';
