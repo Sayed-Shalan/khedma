@@ -49,7 +49,7 @@ void main() {
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Government services'), findsOneWidget);
+    expect(find.text('Services'), findsOneWidget);
     expect(prefs.getString(LocaleController.prefsKey), 'en');
     final direction = tester.widget<Directionality>(
       find.byType(Directionality).first,
@@ -61,7 +61,7 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pumpWidget(buildUnpinned());
     await tester.pumpAndSettle();
-    expect(find.text('Government services'), findsOneWidget);
+    expect(find.text('Services'), findsOneWidget);
   });
 
   testWidgets('narrows the catalogue to the chosen category', (tester) async {
@@ -228,7 +228,7 @@ void main() {
       find.byType(Directionality).first,
     );
     expect(directionality.textDirection, TextDirection.ltr);
-    expect(find.text('Government services'), findsOneWidget);
+    expect(find.text('Services'), findsOneWidget);
     expect(find.text('Passport renewal'), findsOneWidget);
   });
 }

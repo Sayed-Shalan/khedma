@@ -17,15 +17,18 @@ payments.
 
 ## Screenshots
 
-Rendered from the app itself at 1080x2160, Arabic, right-to-left.
+Rendered from the app itself at 1080x2160, in both languages. Arabic is the
+default and lays the whole shell out right-to-left; English is a first-class
+second language, not a translation layer.
 
-| Catalog | Service detail | Application form |
+| | Arabic | English |
 | --- | --- | --- |
-| ![Catalog](docs/screenshots/catalog_ar.png) | ![Service detail](docs/screenshots/service_detail_ar.png) | ![Application form](docs/screenshots/application_ar.png) |
-
-| Appointment booking | My appointments |
-| --- | --- |
-| ![Booking](docs/screenshots/booking_ar.png) | ![My appointments](docs/screenshots/my_appointments_ar.png) |
+| Catalog | ![Catalog in Arabic](docs/screenshots/catalog_ar.png) | ![Catalog in English](docs/screenshots/catalog_en.png) |
+| Service detail | ![Service detail in Arabic](docs/screenshots/service_detail_ar.png) | ![Service detail in English](docs/screenshots/service_detail_en.png) |
+| Application form | ![Application form in Arabic](docs/screenshots/application_ar.png) | ![Application form in English](docs/screenshots/application_en.png) |
+| Application details | ![Application details in Arabic](docs/screenshots/application_detail_ar.png) | ![Application details in English](docs/screenshots/application_detail_en.png) |
+| Appointment booking | ![Booking in Arabic](docs/screenshots/booking_ar.png) | ![Booking in English](docs/screenshots/booking_en.png) |
+| My appointments | ![My appointments in Arabic](docs/screenshots/my_appointments_ar.png) | ![My appointments in English](docs/screenshots/my_appointments_en.png) |
 
 Regenerate them after a UI change:
 
