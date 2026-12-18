@@ -138,6 +138,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get draftRestoredMessage => 'استعدنا مسودتك السابقة';
 
   @override
+  String get prefilledFromLastApplication =>
+      'معبأة من طلبك السابق. عدّل أي بيانات مختلفة.';
+
+  @override
   String get serviceLabel => 'الخدمة';
 
   @override

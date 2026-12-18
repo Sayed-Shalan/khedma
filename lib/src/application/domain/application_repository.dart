@@ -15,4 +15,12 @@ abstract interface class ApplicationRepository {
 
   /// Submitted applications, newest first, for the tracking screen.
   Future<List<ServiceApplication>> listSubmissions();
+
+  /// The details of the most recent submission, or null when nothing has been
+  /// submitted yet.
+  ///
+  /// A citizen applying for a second service should not retype their name,
+  /// national ID and phone: those do not change between applications, and a
+  /// form that starts empty makes a mistake more likely, not less.
+  Future<ServiceApplication?> lastApplicantDetails();
 }

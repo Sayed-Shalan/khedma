@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khedma/l10n/app_localizations.dart';
 import 'package:khedma/src/app.dart';
+import 'package:khedma/src/application/domain/service_application.dart';
+import 'package:khedma/src/application/presentation/application_detail_screen.dart';
 import 'package:khedma/src/application/data/local_application_repository.dart';
 import 'package:khedma/src/application/data/providers.dart';
 import 'package:khedma/src/catalog/data/fake_service_repository.dart';
@@ -15,7 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// accessibility-first claim.
 late SharedPreferences prefs;
 
-Widget buildSubject({Locale locale = const Locale('ar')}) {
+Widget buildSubject({Locale locale = const Locale('ar'), Widget? home}) {
   return ProviderScope(
     overrides: [
       serviceRepositoryProvider.overrideWithValue(
@@ -26,7 +29,14 @@ Widget buildSubject({Locale locale = const Locale('ar')}) {
       ),
       sharedPreferencesProvider.overrideWithValue(prefs),
     ],
-    child: KhedmaApp(localeOverride: locale),
+    child: home == null
+        ? KhedmaApp(localeOverride: locale)
+        : MaterialApp(
+            locale: locale,
+            supportedLocales: const [Locale('ar'), Locale('en')],
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            home: home,
+          ),
   );
 }
 
@@ -157,6 +167,40 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('الرقم القومي'), findsOneWidget);
+    });
+
+    testWidgets('application details render at 2x text scale', (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final service = (await tester.runAsync(
+        () => FakeServiceRepository(latency: Duration.zero).listServices(),
+      ))!.first;
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: buildSubject(
+            home: ApplicationDetailScreen(
+              application: ServiceApplication(
+                serviceId: service.id,
+                fullName: 'سيد شعلان',
+                nationalId: '29501011234567',
+                phone: '01120207774',
+                status: ApplicationStatus.submitted,
+                referenceNumber: '20261216-482913',
+                submittedAt: DateTime.utc(2026, 12, 16, 8),
+              ),
+              service: service,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('تفاصيل الطلب'), findsOneWidget);
     });
 
     testWidgets('catalogue with category chips at 2x text scale', (

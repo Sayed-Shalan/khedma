@@ -65,6 +65,13 @@ class LocalApplicationRepository implements ApplicationRepository {
   }
 
   @override
+  @override
+  Future<ServiceApplication?> lastApplicantDetails() async {
+    final submissions = await listSubmissions();
+    return submissions.isEmpty ? null : submissions.first;
+  }
+
+  @override
   Future<List<ServiceApplication>> listSubmissions() async {
     final prefs = await SharedPreferences.getInstance();
     final maps = await _readSubmissions(prefs);

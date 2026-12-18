@@ -99,4 +99,34 @@ void main() {
       expect(submissions.single.submittedAt, isNull);
     });
   });
+
+  test('the last applicant details come from the newest submission', () async {
+    final repository = LocalApplicationRepository(
+      submissionLatency: Duration.zero,
+    );
+    expect(await repository.lastApplicantDetails(), isNull);
+
+    await repository.submit(
+      const ServiceApplication(
+        serviceId: 'passport-renewal',
+        fullName: 'سيد شعلان',
+        nationalId: '29501011234567',
+        phone: '01120207774',
+        status: ApplicationStatus.draft,
+      ),
+    );
+    await repository.submit(
+      const ServiceApplication(
+        serviceId: 'national-id',
+        fullName: 'سيد شعلان',
+        nationalId: '29501011234567',
+        phone: '01120207774',
+        status: ApplicationStatus.draft,
+      ),
+    );
+
+    final last = await repository.lastApplicantDetails();
+    expect(last?.serviceId, 'national-id');
+    expect(last?.nationalId, '29501011234567');
+  });
 }
