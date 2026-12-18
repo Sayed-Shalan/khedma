@@ -25,6 +25,7 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
   bool _inReview = false;
   bool _submitting = false;
   bool _draftRestored = false;
+  bool _prefilledFromLastApplication = false;
   ServiceApplication? _submitted;
 
   @override
@@ -42,15 +43,27 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
   }
 
   Future<void> _restoreDraft() async {
-    final draft = await ref
-        .read(applicationRepositoryProvider)
-        .loadDraft(widget.service.id);
-    if (draft == null || !mounted) return;
+    final repository = ref.read(applicationRepositoryProvider);
+    final draft = await repository.loadDraft(widget.service.id);
+    if (!mounted) return;
+    if (draft != null) {
+      setState(() {
+        _nameController.text = draft.fullName;
+        _nationalIdController.text = draft.nationalId;
+        _phoneController.text = draft.phone;
+        _draftRestored = true;
+      });
+      return;
+    }
+    // No draft for this service, but the citizen has applied before: start
+    // from the details they already gave rather than an empty form.
+    final last = await repository.lastApplicantDetails();
+    if (last == null || !mounted) return;
     setState(() {
-      _nameController.text = draft.fullName;
-      _nationalIdController.text = draft.nationalId;
-      _phoneController.text = draft.phone;
-      _draftRestored = true;
+      _nameController.text = last.fullName;
+      _nationalIdController.text = last.nationalId;
+      _phoneController.text = last.phone;
+      _prefilledFromLastApplication = true;
     });
   }
 
@@ -145,6 +158,14 @@ class _ApplicationScreenState extends ConsumerState<ApplicationScreen> {
               child: Semantics(
                 liveRegion: true,
                 child: Text(l10n.draftRestoredMessage),
+              ),
+            ),
+          if (_prefilledFromLastApplication)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 16),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(l10n.prefilledFromLastApplication),
               ),
             ),
           if (!_inReview) ...[

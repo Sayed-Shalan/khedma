@@ -135,6 +135,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get draftRestoredMessage => 'We restored your saved draft';
 
   @override
+  String get prefilledFromLastApplication =>
+      'Filled in from your last application. Change anything that is different.';
+
+  @override
   String get serviceLabel => 'Service';
 
   @override

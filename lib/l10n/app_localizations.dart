@@ -326,6 +326,12 @@ abstract class AppLocalizations {
   /// **'استعدنا مسودتك السابقة'**
   String get draftRestoredMessage;
 
+  /// No description provided for @prefilledFromLastApplication.
+  ///
+  /// In ar, this message translates to:
+  /// **'معبأة من طلبك السابق. عدّل أي بيانات مختلفة.'**
+  String get prefilledFromLastApplication;
+
   /// No description provided for @serviceLabel.
   ///
   /// In ar, this message translates to:

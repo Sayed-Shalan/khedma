@@ -95,6 +95,27 @@ void main() {
     expect(find.text('مراجعة البيانات'), findsNothing);
   });
 
+  testWidgets('starts from the details of the last application', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'khedma_submissions':
+          '[{"serviceId":"national-id","fullName":"سيد شعلان","nationalId":"29501011234567","phone":"01120207774","status":"submitted","referenceNumber":"20261217-111111","submittedAt":"2026-12-17T08:00:00.000Z"}]',
+    });
+
+    await tester.pumpWidget(buildSubject());
+    await tester.pumpAndSettle();
+
+    // No draft for this service, but the citizen has applied before.
+    expect(
+      find.text('معبأة من طلبك السابق. عدّل أي بيانات مختلفة.'),
+      findsOneWidget,
+    );
+    expect(find.text('سيد شعلان'), findsOneWidget);
+    expect(find.text('29501011234567'), findsOneWidget);
+    expect(find.text('01120207774'), findsOneWidget);
+  });
+
   testWidgets('restores a saved draft', (tester) async {
     SharedPreferences.setMockInitialValues({
       'flutter.khedma_draft_passport-renewal':
