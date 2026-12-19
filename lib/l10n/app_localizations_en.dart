@@ -168,6 +168,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noApplicationsYet => 'No applications submitted yet';
 
   @override
+  String get browseServices => 'Browse services';
+
+  @override
   String get submittedOnLabel => 'Submitted on';
 
   @override

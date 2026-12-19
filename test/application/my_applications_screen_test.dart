@@ -102,5 +102,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('لم تقدم أي طلبات بعد'), findsOneWidget);
+    // The empty state is not a dead end: it offers the way back.
+    expect(find.text('تصفح الخدمات'), findsOneWidget);
   });
 }

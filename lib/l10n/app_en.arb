@@ -64,6 +64,7 @@
   "nextStepLabel": "Next step",
   "nextStepBody": "The office reviews this application and sends the decision to {phone}.",
   "noApplicationsYet": "No applications submitted yet",
+  "browseServices": "Browse services",
   "submittedOnLabel": "Submitted on",
   "statusUnderReview": "Under review",
   "bookAppointment": "Book an appointment",

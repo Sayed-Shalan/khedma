@@ -171,6 +171,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noApplicationsYet => 'لم تقدم أي طلبات بعد';
 
   @override
+  String get browseServices => 'تصفح الخدمات';
+
+  @override
   String get submittedOnLabel => 'تاريخ التقديم';
 
   @override
