@@ -386,6 +386,12 @@ abstract class AppLocalizations {
   /// **'لم تقدم أي طلبات بعد'**
   String get noApplicationsYet;
 
+  /// No description provided for @browseServices.
+  ///
+  /// In ar, this message translates to:
+  /// **'تصفح الخدمات'**
+  String get browseServices;
+
   /// No description provided for @submittedOnLabel.
   ///
   /// In ar, this message translates to:

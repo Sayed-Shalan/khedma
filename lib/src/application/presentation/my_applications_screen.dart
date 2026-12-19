@@ -31,7 +31,7 @@ class MyApplicationsScreen extends ConsumerWidget {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('$error')),
         data: (applications) => applications.isEmpty
-            ? Center(child: Text(l10n.noApplicationsYet))
+            ? _NoApplications()
             : ListView.builder(
                 itemCount: applications.length,
                 itemBuilder: (context, index) => _ApplicationCard(
@@ -48,6 +48,47 @@ class MyApplicationsScreen extends ConsumerWidget {
       if (service.id == serviceId) return service;
     }
     return null;
+  }
+}
+
+/// Empty tracking list.
+///
+/// "Nothing here yet" is a dead end on a screen the citizen reached by tapping
+/// a tracking icon: it should say what to do instead, and the way back to the
+/// catalogue is the only useful action on it.
+class _NoApplications extends StatelessWidget {
+  const _NoApplications();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.assignment_outlined,
+              size: 48,
+              color: theme.colorScheme.outline,
+            ),
+            const SizedBox(height: 12),
+            Text(
+              l10n.noApplicationsYet,
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 12),
+            FilledButton.tonal(
+              onPressed: () => Navigator.of(context).maybePop(),
+              child: Text(l10n.browseServices),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

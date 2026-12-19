@@ -67,6 +67,7 @@
     "placeholders": {"phone": {"type": "String"}}
   },
   "noApplicationsYet": "لم تقدم أي طلبات بعد",
+  "browseServices": "تصفح الخدمات",
   "submittedOnLabel": "تاريخ التقديم",
   "statusUnderReview": "قيد المراجعة",
   "bookAppointment": "احجز موعد",
