@@ -13,3 +13,11 @@ abstract interface class AppointmentRepository {
   /// cancelled appointment, or null when no appointment carries that code.
   Future<ServiceAppointment?> cancel(String confirmationCode);
 }
+
+/// Thrown when the chosen office, day and slot already has an appointment.
+class SlotAlreadyBookedException implements Exception {
+  const SlotAlreadyBookedException();
+
+  @override
+  String toString() => 'SlotAlreadyBookedException';
+}

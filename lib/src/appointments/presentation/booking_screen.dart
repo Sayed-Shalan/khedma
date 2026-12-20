@@ -5,6 +5,7 @@ import 'package:khedma/l10n/app_localizations.dart';
 import '../../core/format/app_date_format.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
+import '../domain/appointment_repository.dart';
 import '../domain/service_appointment.dart';
 import 'my_appointments_screen.dart';
 
@@ -46,6 +47,22 @@ class _AppointmentBookingScreenState
     return days;
   }
 
+  /// Whether this office, day and slot already has an appointment.
+  bool _isTaken(String slot) {
+    final day = _day;
+    if (day == null) return false;
+    final appointments =
+        ref.watch(appointmentsProvider).valueOrNull ?? const [];
+    return appointments.any(
+      (a) =>
+          a.officeId == _officeId &&
+          a.timeSlot == slot &&
+          a.day.year == day.year &&
+          a.day.month == day.month &&
+          a.day.day == day.day,
+    );
+  }
+
   String _officeName(AppLocalizations l10n, String officeId) {
     return switch (officeId) {
       'cairo' => l10n.officeCairo,
@@ -67,16 +84,28 @@ class _AppointmentBookingScreenState
       _booking = true;
       _error = null;
     });
-    final booked = await ref
-        .read(appointmentRepositoryProvider)
-        .book(
-          ServiceAppointment(
-            serviceId: widget.service.id,
-            officeId: _officeId,
-            day: day,
-            timeSlot: slot,
-          ),
-        );
+    final ServiceAppointment booked;
+    try {
+      booked = await ref
+          .read(appointmentRepositoryProvider)
+          .book(
+            ServiceAppointment(
+              serviceId: widget.service.id,
+              officeId: _officeId,
+              day: day,
+              timeSlot: slot,
+            ),
+          );
+    } on SlotAlreadyBookedException {
+      if (!mounted) return;
+      ref.invalidate(appointmentsProvider);
+      setState(() {
+        _booking = false;
+        _timeSlot = null;
+        _error = l10n.slotAlreadyBookedError;
+      });
+      return;
+    }
     if (!mounted) return;
     ref.invalidate(appointmentsProvider);
     setState(() {
@@ -181,9 +210,20 @@ class _AppointmentBookingScreenState
             for (final slot in ServiceAppointment.timeSlots)
               ListTile(
                 title: Text(slot),
-                onTap: () => setState(() => _timeSlot = slot),
+                // A slot already booked at this office on this day is shown
+                // but not selectable: hiding it would make the day look
+                // emptier than it is.
+                enabled: !_isTaken(slot),
+                onTap: _isTaken(slot)
+                    ? null
+                    : () => setState(() => _timeSlot = slot),
                 selected: _timeSlot == slot,
-                trailing: _timeSlot == slot
+                trailing: _isTaken(slot)
+                    ? Text(
+                        l10n.slotTakenLabel,
+                        style: theme.textTheme.labelSmall,
+                      )
+                    : _timeSlot == slot
                     ? Icon(Icons.check_circle, color: theme.colorScheme.primary)
                     : const Icon(Icons.circle_outlined),
               ),

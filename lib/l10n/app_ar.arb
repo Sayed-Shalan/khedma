@@ -77,6 +77,8 @@
   "officeAlexandria": "مكتب الإسكندرية",
   "appointmentDayLabel": "اليوم",
   "timeSlotLabel": "الوقت",
+  "slotTakenLabel": "محجوز",
+  "slotAlreadyBookedError": "تم حجز هذا الموعد للتو. اختر وقتًا آخر.",
   "confirmBookingLabel": "تأكيد الحجز",
   "bookingConfirmedTitle": "تم حجز موعدك",
   "confirmationCodeLabel": "كود التأكيد",

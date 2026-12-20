@@ -1,17 +1,21 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:khedma/src/appointments/data/local_appointment_repository.dart';
+import 'package:khedma/src/appointments/domain/appointment_repository.dart';
 import 'package:khedma/src/appointments/domain/service_appointment.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  ServiceAppointment appointment({String serviceId = 'national-id'}) {
+  ServiceAppointment appointment({
+    String serviceId = 'national-id',
+    String timeSlot = '10:00',
+  }) {
     return ServiceAppointment(
       serviceId: serviceId,
       officeId: 'cairo',
       day: DateTime(2026, 12, 8),
-      timeSlot: '10:00',
+      timeSlot: timeSlot,
     );
   }
 
@@ -22,7 +26,9 @@ void main() {
     );
 
     final first = await repository.book(appointment());
-    await repository.book(appointment(serviceId: 'passport'));
+    await repository.book(
+      appointment(serviceId: 'passport', timeSlot: '11:00'),
+    );
 
     expect(first.confirmationCode, isNotNull);
     expect(first.confirmationCode, hasLength(6));
@@ -77,5 +83,71 @@ void main() {
     // And the store recovers for the next booking.
     await repository.book(appointment());
     expect(await repository.listAppointments(), hasLength(1));
+  });
+
+  test(
+    'refuses a second appointment for the same office, day and slot',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final repository = LocalAppointmentRepository(
+        bookingLatency: Duration.zero,
+      );
+      final day = DateTime(2026, 12, 21);
+      final first = ServiceAppointment(
+        serviceId: 'passport-renewal',
+        officeId: 'cairo',
+        day: day,
+        timeSlot: '10:00',
+      );
+      await repository.book(first);
+
+      await expectLater(
+        repository.book(
+          ServiceAppointment(
+            serviceId: 'national-id',
+            officeId: 'cairo',
+            day: day,
+            timeSlot: '10:00',
+          ),
+        ),
+        throwsA(isA<SlotAlreadyBookedException>()),
+      );
+      expect(await repository.listAppointments(), hasLength(1));
+    },
+  );
+
+  test('the same slot at another office or another day is free', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    final day = DateTime(2026, 12, 21);
+    await repository.book(
+      ServiceAppointment(
+        serviceId: 'passport-renewal',
+        officeId: 'cairo',
+        day: day,
+        timeSlot: '10:00',
+      ),
+    );
+
+    await repository.book(
+      ServiceAppointment(
+        serviceId: 'passport-renewal',
+        officeId: 'giza',
+        day: day,
+        timeSlot: '10:00',
+      ),
+    );
+    await repository.book(
+      ServiceAppointment(
+        serviceId: 'passport-renewal',
+        officeId: 'cairo',
+        day: DateTime(2026, 12, 22),
+        timeSlot: '10:00',
+      ),
+    );
+
+    expect(await repository.listAppointments(), hasLength(3));
   });
 }

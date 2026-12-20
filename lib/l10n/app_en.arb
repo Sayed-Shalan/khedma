@@ -74,6 +74,8 @@
   "officeAlexandria": "Alexandria office",
   "appointmentDayLabel": "Day",
   "timeSlotLabel": "Time",
+  "slotTakenLabel": "Taken",
+  "slotAlreadyBookedError": "That slot was just taken. Pick another time.",
   "confirmBookingLabel": "Confirm booking",
   "bookingConfirmedTitle": "Your appointment is booked",
   "confirmationCodeLabel": "Confirmation code",

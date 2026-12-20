@@ -446,6 +446,18 @@ abstract class AppLocalizations {
   /// **'الوقت'**
   String get timeSlotLabel;
 
+  /// No description provided for @slotTakenLabel.
+  ///
+  /// In ar, this message translates to:
+  /// **'محجوز'**
+  String get slotTakenLabel;
+
+  /// No description provided for @slotAlreadyBookedError.
+  ///
+  /// In ar, this message translates to:
+  /// **'تم حجز هذا الموعد للتو. اختر وقتًا آخر.'**
+  String get slotAlreadyBookedError;
+
   /// No description provided for @confirmBookingLabel.
   ///
   /// In ar, this message translates to:

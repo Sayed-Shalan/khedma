@@ -201,6 +201,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get timeSlotLabel => 'الوقت';
 
   @override
+  String get slotTakenLabel => 'محجوز';
+
+  @override
+  String get slotAlreadyBookedError =>
+      'تم حجز هذا الموعد للتو. اختر وقتًا آخر.';
+
+  @override
   String get confirmBookingLabel => 'تأكيد الحجز';
 
   @override
