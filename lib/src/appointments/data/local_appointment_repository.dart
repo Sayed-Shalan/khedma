@@ -43,12 +43,26 @@ class LocalAppointmentRepository implements AppointmentRepository {
   @override
   Future<ServiceAppointment> book(ServiceAppointment appointment) async {
     await Future<void>.delayed(bookingLatency);
+    final existing = await listAppointments();
+    // One slot is one seat at that office on that day. Without this the app
+    // would happily hand out two confirmation codes for the same seat, and
+    // the citizen would find out at the door.
+    final taken = existing.any(
+      (a) =>
+          a.officeId == appointment.officeId &&
+          a.timeSlot == appointment.timeSlot &&
+          a.day.year == appointment.day.year &&
+          a.day.month == appointment.day.month &&
+          a.day.day == appointment.day.day,
+    );
+    if (taken) {
+      throw const SlotAlreadyBookedException();
+    }
     final booked = appointment.copyWith(
       confirmationCode: () => _generateCode(),
       bookedAt: () => DateTime.now(),
     );
     final prefs = await SharedPreferences.getInstance();
-    final existing = await listAppointments();
     await prefs.setString(
       _key,
       jsonEncode([booked.toJson(), for (final a in existing) a.toJson()]),

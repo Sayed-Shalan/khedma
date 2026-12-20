@@ -198,6 +198,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get timeSlotLabel => 'Time';
 
   @override
+  String get slotTakenLabel => 'Taken';
+
+  @override
+  String get slotAlreadyBookedError =>
+      'That slot was just taken. Pick another time.';
+
+  @override
   String get confirmBookingLabel => 'Confirm booking';
 
   @override

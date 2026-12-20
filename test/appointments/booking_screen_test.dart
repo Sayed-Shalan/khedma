@@ -35,6 +35,49 @@ void main() {
     return services.first;
   }
 
+  testWidgets('a slot already booked at that office is shown as taken', (
+    tester,
+  ) async {
+    DateTime firstWorkingDay() {
+      var cursor = DateTime.now();
+      while (true) {
+        cursor = cursor.add(const Duration(days: 1));
+        if (cursor.weekday == DateTime.friday ||
+            cursor.weekday == DateTime.saturday) {
+          continue;
+        }
+        return DateTime(cursor.year, cursor.month, cursor.day);
+      }
+    }
+
+    final day = firstWorkingDay();
+    SharedPreferences.setMockInitialValues({
+      'khedma_appointments':
+          '[{"serviceId":"national-id","officeId":"cairo","day":"${day.toIso8601String()}","timeSlot":"10:00","confirmationCode":"111222"}]',
+    });
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      buildSubject((await tester.runAsync(firstService))!),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byType(DropdownButtonFormField<DateTime>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownMenuItem<DateTime>).first);
+    await tester.pumpAndSettle();
+
+    // The slot is listed but marked and not selectable.
+    expect(find.text('محجوز'), findsOneWidget);
+    await tester.tap(find.text('10:00'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('تأكيد الحجز'));
+    await tester.pumpAndSettle();
+    expect(find.text('اختر اليوم والوقت'), findsOneWidget);
+  });
+
   testWidgets('books an appointment and shows the confirmation code (ar)', (
     tester,
   ) async {
