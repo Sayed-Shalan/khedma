@@ -106,6 +106,9 @@ to English; that is deliberate ([ADR 0001](docs/adr/0001-arabic-first-rtl.md)).
 
 - [ADR 0001: Arabic-first localization and RTL as the baseline](docs/adr/0001-arabic-first-rtl.md)
 - [ADR 0002: Accessibility as a test-covered requirement](docs/adr/0002-accessibility-model.md)
+- [ADR 0003: Persisted language choice](docs/adr/0003-persisted-language-choice.md)
+- [ADR 0004: On-device application state](docs/adr/0004-on-device-application-state.md)
+- [ADR 0005: Office and slot availability](docs/adr/0005-office-and-slot-availability.md)
 
 ## Status
 

@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:khedma/src/appointments/data/local_appointment_repository.dart';
 import 'package:khedma/src/appointments/domain/appointment_repository.dart';
@@ -150,4 +152,96 @@ void main() {
 
     expect(await repository.listAppointments(), hasLength(3));
   });
+
+  test('a cancelled appointment frees its slot again', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    final booked = await repository.book(appointment());
+    await repository.cancel(booked.confirmationCode!);
+
+    // Cancelling used to leave the seat held, so the citizen could never book
+    // the slot they had just given up.
+    final rebooked = await repository.book(appointment());
+    expect(rebooked.confirmationCode, isNotNull);
+    expect(rebooked.isCancelled, isFalse);
+    final listed = await repository.listAppointments();
+    expect(listed, hasLength(2));
+    expect(listed.where((a) => !a.isCancelled), hasLength(1));
+  });
+
+  test('a live appointment still holds its slot', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    await repository.book(appointment());
+
+    await expectLater(
+      repository.book(appointment()),
+      throwsA(isA<SlotAlreadyBookedException>()),
+    );
+  });
+
+  test('slotIsTaken ignores a cancelled appointment', () {
+    final day = DateTime(2026, 12, 8);
+    final held = ServiceAppointment(
+      serviceId: 'national-id',
+      officeId: 'cairo',
+      day: day,
+      timeSlot: '10:00',
+    );
+    final cancelled = ServiceAppointment(
+      serviceId: 'passport',
+      officeId: 'giza',
+      day: day,
+      timeSlot: '10:00',
+      cancelledAt: DateTime(2026, 12, 7),
+    );
+
+    expect(
+      slotIsTaken([held], officeId: 'cairo', day: day, slot: '10:00'),
+      isTrue,
+    );
+    expect(
+      slotIsTaken([held], officeId: 'cairo', day: day, slot: '11:00'),
+      isFalse,
+    );
+    expect(
+      slotIsTaken([cancelled], officeId: 'giza', day: day, slot: '10:00'),
+      isFalse,
+    );
+  });
+
+  test('confirmation codes do not repeat', () async {
+    SharedPreferences.setMockInitialValues({});
+    // A random source that keeps returning the same value would hand out the
+    // same code twice; the repository has to notice and pick another one.
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+      random: _StuckRandom(),
+    );
+
+    final first = await repository.book(appointment(timeSlot: '09:00'));
+    final second = await repository.book(appointment(timeSlot: '10:00'));
+
+    expect(first.confirmationCode, '100000');
+    expect(second.confirmationCode, isNot(first.confirmationCode));
+  });
+}
+
+/// Returns 0 once and then counts up, which reproduces a collision on the
+/// first attempt of the second booking.
+class _StuckRandom implements Random {
+  int _calls = 0;
+
+  @override
+  int nextInt(int max) => _calls++ < 2 ? 0 : (_calls - 2) % max;
+
+  @override
+  bool nextBool() => false;
+
+  @override
+  double nextDouble() => 0;
 }
