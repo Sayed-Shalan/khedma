@@ -77,3 +77,29 @@ final class ServiceAppointment {
     );
   }
 }
+
+/// Whether [appointments] already holds the seat at [officeId] on [day] in
+/// [slot].
+///
+/// One slot is one seat at that office on that day. A cancelled appointment
+/// does not hold its seat: the citizen who cancelled is not coming, and the
+/// slot has to be bookable again or cancelling would lock them out of it.
+///
+/// This is the only definition of a taken slot. The booking screen and the
+/// repository both ask it, so they cannot disagree about which slots are free.
+bool slotIsTaken(
+  Iterable<ServiceAppointment> appointments, {
+  required String officeId,
+  required DateTime day,
+  required String slot,
+}) {
+  return appointments.any(
+    (a) =>
+        !a.isCancelled &&
+        a.officeId == officeId &&
+        a.timeSlot == slot &&
+        a.day.year == day.year &&
+        a.day.month == day.month &&
+        a.day.day == day.day,
+  );
+}

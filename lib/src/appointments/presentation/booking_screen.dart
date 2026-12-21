@@ -47,20 +47,14 @@ class _AppointmentBookingScreenState
     return days;
   }
 
-  /// Whether this office, day and slot already has an appointment.
+  /// Whether this office, day and slot already has an appointment. A
+  /// cancelled one does not count: its seat is free again.
   bool _isTaken(String slot) {
     final day = _day;
     if (day == null) return false;
     final appointments =
         ref.watch(appointmentsProvider).valueOrNull ?? const [];
-    return appointments.any(
-      (a) =>
-          a.officeId == _officeId &&
-          a.timeSlot == slot &&
-          a.day.year == day.year &&
-          a.day.month == day.month &&
-          a.day.day == day.day,
-    );
+    return slotIsTaken(appointments, officeId: _officeId, day: day, slot: slot);
   }
 
   String _officeName(AppLocalizations l10n, String officeId) {

@@ -46,20 +46,18 @@ class LocalAppointmentRepository implements AppointmentRepository {
     final existing = await listAppointments();
     // One slot is one seat at that office on that day. Without this the app
     // would happily hand out two confirmation codes for the same seat, and
-    // the citizen would find out at the door.
-    final taken = existing.any(
-      (a) =>
-          a.officeId == appointment.officeId &&
-          a.timeSlot == appointment.timeSlot &&
-          a.day.year == appointment.day.year &&
-          a.day.month == appointment.day.month &&
-          a.day.day == appointment.day.day,
-    );
-    if (taken) {
+    // the citizen would find out at the door. A cancelled appointment does not
+    // hold its seat, so its slot can be booked again.
+    if (slotIsTaken(
+      existing,
+      officeId: appointment.officeId,
+      day: appointment.day,
+      slot: appointment.timeSlot,
+    )) {
       throw const SlotAlreadyBookedException();
     }
     final booked = appointment.copyWith(
-      confirmationCode: () => _generateCode(),
+      confirmationCode: () => _generateCode(existing),
       bookedAt: () => DateTime.now(),
     );
     final prefs = await SharedPreferences.getInstance();
@@ -91,5 +89,19 @@ class LocalAppointmentRepository implements AppointmentRepository {
   }
 
   /// Six-digit confirmation code, shown at the office door.
-  String _generateCode() => (_random.nextInt(900000) + 100000).toString();
+  ///
+  /// Unique within the store: the code is the only handle [cancel] has, so a
+  /// repeated code would cancel whichever appointment happens to be found
+  /// first, which may not be the citizen's own.
+  String _generateCode(List<ServiceAppointment> existing) {
+    final taken = {
+      for (final a in existing)
+        if (a.confirmationCode != null) a.confirmationCode!,
+    };
+    for (var attempt = 0; attempt < 32; attempt++) {
+      final code = (_random.nextInt(900000) + 100000).toString();
+      if (!taken.contains(code)) return code;
+    }
+    throw StateError('Could not generate an unused confirmation code');
+  }
 }
