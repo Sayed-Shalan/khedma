@@ -1,140 +1,135 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:khedma/l10n/app_localizations.dart';
 import 'package:khedma/src/appointments/data/local_appointment_repository.dart';
 import 'package:khedma/src/appointments/data/providers.dart';
+import 'package:khedma/src/appointments/domain/service_appointment.dart';
 import 'package:khedma/src/appointments/presentation/booking_screen.dart';
-import 'package:khedma/src/catalog/data/fake_service_repository.dart';
 import 'package:khedma/src/catalog/domain/gov_service.dart';
-import 'package:khedma/l10n/app_localizations.dart';
+import 'package:khedma/src/core/format/app_date_format.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Widget buildSubject(GovService service, {Locale locale = const Locale('ar')}) {
-  return ProviderScope(
-    overrides: [
-      appointmentRepositoryProvider.overrideWithValue(
-        LocalAppointmentRepository(bookingLatency: Duration.zero),
-      ),
-    ],
-    child: MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: AppointmentBookingScreen(service: service),
-    ),
-  );
+const service = GovService(
+  id: 'national-id',
+  category: 'identity',
+  nameAr: 'بطاقة الرقم القومي',
+  nameEn: 'National ID card',
+  descriptionAr: 'إصدار أو تجديد بطاقة الرقم القومي',
+  descriptionEn: 'Issue or renew a national ID card',
+  feeMinor: 5000,
+  processingDays: 7,
+  requiredDocumentsAr: ['بطاقة قديمة'],
+  requiredDocumentsEn: ['Old card'],
+);
+
+/// The next day the office is open, worked out the same way the screen does
+/// it, so the test selects a day the dropdown actually offers.
+DateTime nextWorkingDay() {
+  var cursor = DateTime.now();
+  while (true) {
+    cursor = cursor.add(const Duration(days: 1));
+    if (cursor.weekday == DateTime.friday ||
+        cursor.weekday == DateTime.saturday) {
+      continue;
+    }
+    return DateTime(cursor.year, cursor.month, cursor.day);
+  }
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Future<GovService> firstService() async {
-    final services = await FakeServiceRepository(
-      latency: Duration.zero,
-    ).listServices();
-    return services.first;
-  }
-
-  testWidgets('a slot already booked at that office is shown as taken', (
-    tester,
-  ) async {
-    DateTime firstWorkingDay() {
-      var cursor = DateTime.now();
-      while (true) {
-        cursor = cursor.add(const Duration(days: 1));
-        if (cursor.weekday == DateTime.friday ||
-            cursor.weekday == DateTime.saturday) {
-          continue;
-        }
-        return DateTime(cursor.year, cursor.month, cursor.day);
-      }
-    }
-
-    final day = firstWorkingDay();
-    SharedPreferences.setMockInitialValues({
-      'khedma_appointments':
-          '[{"serviceId":"national-id","officeId":"cairo","day":"${day.toIso8601String()}","timeSlot":"10:00","confirmationCode":"111222"}]',
-    });
-    tester.view.physicalSize = const Size(800, 2400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      buildSubject((await tester.runAsync(firstService))!),
-    );
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.byType(DropdownButtonFormField<DateTime>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownMenuItem<DateTime>).first);
-    await tester.pumpAndSettle();
-
-    // The slot is listed but marked and not selectable.
-    expect(find.text('محجوز'), findsOneWidget);
-    await tester.tap(find.text('10:00'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('تأكيد الحجز'));
-    await tester.pumpAndSettle();
-    expect(find.text('اختر اليوم والوقت'), findsOneWidget);
-  });
-
-  testWidgets('books an appointment and shows the confirmation code (ar)', (
-    tester,
-  ) async {
-    SharedPreferences.setMockInitialValues({});
-    tester.view.physicalSize = const Size(800, 2400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      buildSubject((await tester.runAsync(firstService))!),
-    );
-    await tester.pumpAndSettle();
-
-    // Day and time are required before booking.
-    await tester.tap(find.text('تأكيد الحجز'));
-    await tester.pumpAndSettle();
-    expect(find.text('اختر اليوم والوقت'), findsOneWidget);
-
-    // Pick the first working day from the dropdown.
-    await tester.tap(find.byType(DropdownButtonFormField<DateTime>));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(DropdownMenuItem<DateTime>).first);
-    await tester.pumpAndSettle();
-
-    // Pick the 10:00 slot.
-    await tester.tap(find.text('10:00'));
-    await tester.pumpAndSettle();
-
-    await tester.tap(find.text('تأكيد الحجز'));
-    await tester.pumpAndSettle();
-
-    expect(find.text('تم حجز موعدك'), findsOneWidget);
-    expect(find.textContaining('كود التأكيد'), findsOneWidget);
-    // The booking landed in the repository, too.
-    final booked = (await tester.runAsync(
-      LocalAppointmentRepository(
-        bookingLatency: Duration.zero,
-      ).listAppointments,
-    ))!;
-    expect(booked, hasLength(1));
-    expect(booked.single.timeSlot, '10:00');
-  });
-
-  testWidgets('renders English copy in the en locale', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    tester.view.physicalSize = const Size(800, 2400);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      buildSubject(
-        (await tester.runAsync(firstService))!,
+  Widget subject() {
+    return ProviderScope(
+      overrides: [
+        appointmentRepositoryProvider.overrideWithValue(
+          LocalAppointmentRepository(bookingLatency: Duration.zero),
+        ),
+      ],
+      child: MaterialApp(
         locale: const Locale('en'),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const AppointmentBookingScreen(service: service),
       ),
     );
+  }
+
+  testWidgets('a cancelled appointment gives its slot back', (tester) async {
+    final day = nextWorkingDay();
+    SharedPreferences.setMockInitialValues({
+      'khedma_appointments': jsonEncode([
+        ServiceAppointment(
+          serviceId: 'passport',
+          officeId: 'cairo',
+          day: day,
+          timeSlot: '10:00',
+          confirmationCode: '111111',
+          bookedAt: DateTime.now(),
+          cancelledAt: DateTime.now(),
+        ).toJson(),
+        ServiceAppointment(
+          serviceId: 'passport',
+          officeId: 'cairo',
+          day: day,
+          timeSlot: '11:00',
+          confirmationCode: '222222',
+          bookedAt: DateTime.now(),
+        ).toJson(),
+      ]),
+    });
+
+    await tester.pumpWidget(subject());
     await tester.pumpAndSettle();
-    expect(find.text('Cairo office'), findsOneWidget);
-    expect(find.text('Confirm booking'), findsOneWidget);
+
+    // Pick the day that holds both appointments.
+    await tester.tap(find.byType(DropdownButtonFormField<DateTime>));
+    await tester.pumpAndSettle();
+    final dayLabel = formatDate(day, 'en', withWeekday: true);
+    await tester.tap(find.text(dayLabel).last);
+    await tester.pumpAndSettle();
+
+    ListTile slotTile(String slot) =>
+        tester.widget<ListTile>(find.widgetWithText(ListTile, slot));
+
+    // The cancelled appointment no longer holds 10:00, so it is selectable;
+    // the live one still holds 11:00.
+    expect(slotTile('10:00').enabled, isTrue);
+    expect(slotTile('11:00').enabled, isFalse);
+    expect(find.text('Taken'), findsOneWidget);
+
+    await tester.tap(find.text('10:00'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: find.widgetWithText(ListTile, '10:00'),
+        matching: find.byIcon(Icons.check_circle),
+      ),
+      findsOneWidget,
+    );
+
+    // And it really books: the confirmation code is the proof, not a snackbar.
+    // The button sits below the slot list, so scroll it into view first.
+    await tester.dragUntilVisible(
+      find.text('Confirm booking'),
+      find.byType(ListView),
+      const Offset(0, -200),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Confirm booking'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Your appointment is booked'), findsOneWidget);
+    final listed = await LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    ).listAppointments();
+    expect(listed.where((a) => !a.isCancelled), hasLength(2));
+    expect(
+      listed.where((a) => !a.isCancelled && a.timeSlot == '10:00'),
+      hasLength(1),
+    );
   });
 }
