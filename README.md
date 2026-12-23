@@ -60,6 +60,13 @@ every glyph as a placeholder box.
   application with a draft that survives the app being killed, book an office
   appointment, and find the confirmation code again later. Everything is
   stored on device behind repository interfaces a real backend would replace.
+- **Booking that behaves like a booking.** One seat per office, day and slot;
+  a slot held by a cancelled appointment is free again, so cancelling does not
+  lock a citizen out of the hour they gave up; confirmation codes are unique,
+  because the code is the only handle cancellation has. The rule lives in one
+  function that both the screen and the repository ask, so the greyed-out slot
+  and the refused booking cannot disagree. See
+  [ADR 0005](docs/adr/0005-office-and-slot-availability.md).
 - **One numeral system per screen.** Fees and dates use Western digits in
   Arabic too, matching Egyptian official documents, so no screen mixes
   `١٠ ديسمبر` with `5,000 جنيه`.
@@ -114,8 +121,11 @@ to English; that is deliberate ([ADR 0001](docs/adr/0001-arabic-first-rtl.md)).
 
 Active development, default branch kept green. Built so far: catalog and
 search, multi-step application with draft persistence, submission tracking
-with reference numbers, office appointment booking with confirmation codes, and
-accessibility audits on every screen in both locales.
+with reference numbers, office appointment booking with availability rules and
+confirmation codes, a persisted language choice, and accessibility audits on
+every screen in both locales. Booking and application state are covered by
+widget tests that drive the real screens, not only the repositories behind
+them.
 
 ## License
 
