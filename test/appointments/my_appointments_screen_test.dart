@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -101,6 +103,48 @@ void main() {
       bookingLatency: Duration.zero,
     ).listAppointments();
     expect(stored.single.isCancelled, isTrue);
+  });
+
+  testWidgets('a cancelled appointment offers to take its slot back', (
+    tester,
+  ) async {
+    // A day inside the booking window, so the form can pre-select it.
+    var day = DateTime.now().add(const Duration(days: 1));
+    while (day.weekday == DateTime.friday || day.weekday == DateTime.saturday) {
+      day = day.add(const Duration(days: 1));
+    }
+    final bookedDay = DateTime(day.year, day.month, day.day);
+    SharedPreferences.setMockInitialValues({
+      'khedma_appointments': jsonEncode([
+        ServiceAppointment(
+          serviceId: 'national-id',
+          officeId: 'cairo',
+          day: bookedDay,
+          timeSlot: '10:00',
+          confirmationCode: '111111',
+          bookedAt: DateTime.now(),
+          cancelledAt: DateTime.now(),
+        ).toJson(),
+      ]),
+    });
+
+    await tester.pumpWidget(buildSubject(locale: const Locale('en')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Book this slot again'));
+    await tester.pumpAndSettle();
+
+    // The form opens at the same office, day and hour, so the citizen is not
+    // asked to find them again.
+    expect(find.text('National ID issuance'), findsOneWidget);
+    expect(find.text('10:00'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.widgetWithText(ListTile, '10:00'),
+        matching: find.byIcon(Icons.check_circle),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('renders English copy in the en locale', (tester) async {

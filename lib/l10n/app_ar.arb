@@ -88,6 +88,7 @@
   "upcomingAppointmentsLabel": "المواعيد القادمة",
   "pastAppointmentsLabel": "مواعيد سابقة",
   "viewMyAppointments": "عرض مواعيدي",
+  "bookThisSlotAgain": "احجز هذا الموعد مرة أخرى",
   "cancelAppointment": "إلغاء الموعد",
   "cancelAppointmentTitle": "إلغاء الموعد؟",
   "cancelAppointmentBody": "لا يمكن التراجع عن الإلغاء. يمكنك حجز موعد جديد في أي وقت.",

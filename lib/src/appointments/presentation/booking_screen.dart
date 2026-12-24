@@ -13,9 +13,23 @@ import 'my_appointments_screen.dart';
 /// time slot. The confirmation code the citizen shows at the door is the
 /// end state, not a snackbar — it must survive the citizen leaving the app.
 class AppointmentBookingScreen extends ConsumerStatefulWidget {
-  const AppointmentBookingScreen({super.key, required this.service});
+  const AppointmentBookingScreen({
+    super.key,
+    required this.service,
+    this.initialOfficeId,
+    this.initialDay,
+    this.initialTimeSlot,
+  });
 
   final GovService service;
+
+  /// Where to start the form. Rebooking a cancelled appointment fills these
+  /// in, so the citizen is not asked to find the office, day and hour they
+  /// already chose once. A day that is not on offer (a past one) is ignored
+  /// rather than pre-selected and rejected.
+  final String? initialOfficeId;
+  final DateTime? initialDay;
+  final String? initialTimeSlot;
 
   @override
   ConsumerState<AppointmentBookingScreen> createState() =>
@@ -24,12 +38,33 @@ class AppointmentBookingScreen extends ConsumerStatefulWidget {
 
 class _AppointmentBookingScreenState
     extends ConsumerState<AppointmentBookingScreen> {
-  String _officeId = ServiceAppointment.officeIds.first;
-  DateTime? _day;
-  String? _timeSlot;
+  late String _officeId =
+      ServiceAppointment.officeIds.contains(widget.initialOfficeId)
+      ? widget.initialOfficeId!
+      : ServiceAppointment.officeIds.first;
+  late DateTime? _day = _initialDay();
+  late String? _timeSlot =
+      ServiceAppointment.timeSlots.contains(widget.initialTimeSlot)
+      ? widget.initialTimeSlot
+      : null;
   bool _booking = false;
   String? _error;
   ServiceAppointment? _confirmed;
+
+  /// The starting day, kept only when the office is open that day and the day
+  /// is still on offer.
+  DateTime? _initialDay() {
+    final requested = widget.initialDay;
+    if (requested == null) return null;
+    for (final day in _workingDays) {
+      if (day.year == requested.year &&
+          day.month == requested.month &&
+          day.day == requested.day) {
+        return day;
+      }
+    }
+    return null;
+  }
 
   /// The next ten working days; Egyptian government offices close on
   /// Fridays and Saturdays.

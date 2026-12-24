@@ -232,6 +232,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewMyAppointments => 'View my appointments';
 
   @override
+  String get bookThisSlotAgain => 'Book this slot again';
+
+  @override
   String get cancelAppointment => 'Cancel appointment';
 
   @override
