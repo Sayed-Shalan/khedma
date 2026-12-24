@@ -235,6 +235,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewMyAppointments => 'عرض مواعيدي';
 
   @override
+  String get bookThisSlotAgain => 'احجز هذا الموعد مرة أخرى';
+
+  @override
   String get cancelAppointment => 'إلغاء الموعد';
 
   @override

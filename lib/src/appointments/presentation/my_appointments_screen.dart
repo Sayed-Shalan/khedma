@@ -7,6 +7,7 @@ import '../../catalog/data/providers.dart';
 import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
 import '../domain/service_appointment.dart';
+import 'booking_screen.dart';
 
 /// The citizen's booked appointments.
 ///
@@ -79,11 +80,42 @@ class MyAppointmentsScreen extends ConsumerWidget {
                     appointment: appointment,
                     service: _findService(catalog, appointment.serviceId),
                     dimmed: true,
+                    // The seat is free again (ADR 0005), so the honest next
+                    // step is to take it back, not to make the citizen
+                    // rebuild the same booking from the catalog.
+                    onRebook: () => _rebook(
+                      context,
+                      _findService(catalog, appointment.serviceId),
+                      appointment,
+                    ),
                   ),
               ],
             ],
           );
         },
+      ),
+    );
+  }
+
+  /// Opens the booking form at the appointment's own office, day and hour.
+  ///
+  /// A cancelled appointment frees its seat, so rebooking it is the action the
+  /// citizen most likely wants; the form still asks them to confirm, because
+  /// the seat may have gone to someone else in the meantime.
+  void _rebook(
+    BuildContext context,
+    GovService? service,
+    ServiceAppointment appointment,
+  ) {
+    if (service == null) return;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => AppointmentBookingScreen(
+          service: service,
+          initialOfficeId: appointment.officeId,
+          initialDay: appointment.day,
+          initialTimeSlot: appointment.timeSlot,
+        ),
       ),
     );
   }
@@ -162,12 +194,16 @@ class _AppointmentCard extends StatelessWidget {
     this.service,
     this.dimmed = false,
     this.onCancel,
+    this.onRebook,
   });
 
   final ServiceAppointment appointment;
   final GovService? service;
   final bool dimmed;
   final VoidCallback? onCancel;
+
+  /// Offered on a cancelled appointment, whose seat is free again.
+  final VoidCallback? onRebook;
 
   @override
   Widget build(BuildContext context) {
@@ -227,6 +263,15 @@ class _AppointmentCard extends StatelessWidget {
                     onPressed: onCancel,
                     icon: const Icon(Icons.event_busy_outlined),
                     label: Text(l10n.cancelAppointment),
+                  ),
+                ),
+              if (onRebook != null)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    onPressed: onRebook,
+                    icon: const Icon(Icons.event_repeat_outlined),
+                    label: Text(l10n.bookThisSlotAgain),
                   ),
                 ),
             ],

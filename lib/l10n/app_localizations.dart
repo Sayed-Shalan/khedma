@@ -512,6 +512,12 @@ abstract class AppLocalizations {
   /// **'عرض مواعيدي'**
   String get viewMyAppointments;
 
+  /// No description provided for @bookThisSlotAgain.
+  ///
+  /// In ar, this message translates to:
+  /// **'احجز هذا الموعد مرة أخرى'**
+  String get bookThisSlotAgain;
+
   /// No description provided for @cancelAppointment.
   ///
   /// In ar, this message translates to:

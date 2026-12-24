@@ -85,6 +85,7 @@
   "upcomingAppointmentsLabel": "Upcoming",
   "pastAppointmentsLabel": "Past appointments",
   "viewMyAppointments": "View my appointments",
+  "bookThisSlotAgain": "Book this slot again",
   "cancelAppointment": "Cancel appointment",
   "cancelAppointmentTitle": "Cancel this appointment?",
   "cancelAppointmentBody": "This cannot be undone. You can book a new appointment at any time.",
