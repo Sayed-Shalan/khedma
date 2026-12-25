@@ -29,6 +29,7 @@ second language, not a translation layer.
 | Application details | ![Application details in Arabic](docs/screenshots/application_detail_ar.png) | ![Application details in English](docs/screenshots/application_detail_en.png) |
 | Appointment booking | ![Booking in Arabic](docs/screenshots/booking_ar.png) | ![Booking in English](docs/screenshots/booking_en.png) |
 | My appointments | ![My appointments in Arabic](docs/screenshots/my_appointments_ar.png) | ![My appointments in English](docs/screenshots/my_appointments_en.png) |
+| Cancelled appointment | ![Cancelled appointment in Arabic](docs/screenshots/my_appointments_cancelled_ar.png) | ![Cancelled appointment in English](docs/screenshots/my_appointments_cancelled_en.png) |
 
 Regenerate them after a UI change:
 

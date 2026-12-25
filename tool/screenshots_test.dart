@@ -222,6 +222,40 @@ void main() {
     );
   });
 
+  /// A cancelled appointment keeps its record and offers its seat back
+  /// (ADR 0005), which is the state worth showing next to the live one.
+  void seedCancelledAppointment() {
+    final soon = nextSunday();
+    final bookedAt = DateTime.now()
+        .subtract(const Duration(days: 2))
+        .toIso8601String();
+    SharedPreferences.setMockInitialValues({
+      'khedma_appointments':
+          '[{"serviceId":"passport-renewal","officeId":"cairo","day":"${soon.toIso8601String()}","timeSlot":"10:00","confirmationCode":"482913","bookedAt":"$bookedAt","cancelledAt":"$bookedAt"}]',
+    });
+  }
+
+  testWidgets('cancelled appointment (ar)', (tester) async {
+    seedCancelledAppointment();
+    await shoot(
+      tester,
+      const MyAppointmentsScreen(),
+      'my_appointments_cancelled_ar',
+      catalog: await services(tester),
+    );
+  });
+
+  testWidgets('cancelled appointment (en)', (tester) async {
+    seedCancelledAppointment();
+    await shoot(
+      tester,
+      const MyAppointmentsScreen(),
+      'my_appointments_cancelled_en',
+      locale: const Locale('en'),
+      catalog: await services(tester),
+    );
+  });
+
   testWidgets('catalog (en)', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await shoot(
