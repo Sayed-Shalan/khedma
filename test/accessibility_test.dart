@@ -144,6 +144,28 @@ void main() {
     }
   });
 
+  group('cancelled appointment', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        SharedPreferences.setMockInitialValues({
+          'khedma_appointments':
+              '[{"serviceId":"passport-renewal","officeId":"cairo","day":"2027-01-05T00:00:00.000","timeSlot":"10:00","confirmationCode":"424242","cancelledAt":"2026-12-20T09:00:00.000"}]',
+        });
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byTooltip(
+            locale.languageCode == 'ar' ? 'مواعيدي' : 'My appointments',
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        handle.dispose();
+      });
+    }
+  });
+
   group('text scaling', () {
     testWidgets('application form renders at 2x text scale without overflow', (
       tester,
