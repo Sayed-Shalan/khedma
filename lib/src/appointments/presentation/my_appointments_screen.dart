@@ -70,7 +70,6 @@ class MyAppointmentsScreen extends ConsumerWidget {
                   _AppointmentCard(
                     appointment: appointment,
                     service: _findService(catalog, appointment.serviceId),
-                    dimmed: true,
                   ),
               ],
               if (cancelled.isNotEmpty) ...[
@@ -79,7 +78,6 @@ class MyAppointmentsScreen extends ConsumerWidget {
                   _AppointmentCard(
                     appointment: appointment,
                     service: _findService(catalog, appointment.serviceId),
-                    dimmed: true,
                     // The seat is free again (ADR 0005), so the honest next
                     // step is to take it back, not to make the citizen
                     // rebuild the same booking from the catalog.
@@ -192,14 +190,12 @@ class _AppointmentCard extends StatelessWidget {
   const _AppointmentCard({
     required this.appointment,
     this.service,
-    this.dimmed = false,
     this.onCancel,
     this.onRebook,
   });
 
   final ServiceAppointment appointment;
   final GovService? service;
-  final bool dimmed;
   final VoidCallback? onCancel;
 
   /// Offered on a cancelled appointment, whose seat is free again.
@@ -216,66 +212,63 @@ class _AppointmentCard extends StatelessWidget {
       locale.languageCode,
       withWeekday: true,
     );
-    return Opacity(
-      opacity: dimmed ? 0.6 : 1,
-      child: Card(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(name, style: theme.textTheme.titleMedium),
-              const SizedBox(height: 4),
-              Text(
-                '${l10n.appointmentDayLabel}: $day',
-                style: theme.textTheme.bodyMedium,
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(name, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(
+              '${l10n.appointmentDayLabel}: $day',
+              style: theme.textTheme.bodyMedium,
+            ),
+            Text(
+              '${l10n.timeSlotLabel}: ${appointment.timeSlot}',
+              style: theme.textTheme.bodyMedium,
+            ),
+            Text(
+              '${l10n.officeLabel}: '
+              '${_officeName(l10n, appointment.officeId)}',
+              style: theme.textTheme.bodyMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              '${l10n.confirmationCodeLabel}: '
+              '${appointment.confirmationCode ?? '-'}',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontFeatures: const [FontFeature.tabularFigures()],
               ),
-              Text(
-                '${l10n.timeSlotLabel}: ${appointment.timeSlot}',
-                style: theme.textTheme.bodyMedium,
-              ),
-              Text(
-                '${l10n.officeLabel}: '
-                '${_officeName(l10n, appointment.officeId)}',
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 8),
-              Text(
-                '${l10n.confirmationCodeLabel}: '
-                '${appointment.confirmationCode ?? '-'}',
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+            if (appointment.isCancelled)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Chip(
+                  label: Text(l10n.statusCancelled),
+                  visualDensity: VisualDensity.compact,
                 ),
               ),
-              if (appointment.isCancelled)
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Chip(
-                    label: Text(l10n.statusCancelled),
-                    visualDensity: VisualDensity.compact,
-                  ),
+            if (onCancel != null)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  onPressed: onCancel,
+                  icon: const Icon(Icons.event_busy_outlined),
+                  label: Text(l10n.cancelAppointment),
                 ),
-              if (onCancel != null)
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    onPressed: onCancel,
-                    icon: const Icon(Icons.event_busy_outlined),
-                    label: Text(l10n.cancelAppointment),
-                  ),
+              ),
+            if (onRebook != null)
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: TextButton.icon(
+                  onPressed: onRebook,
+                  icon: const Icon(Icons.event_repeat_outlined),
+                  label: Text(l10n.bookThisSlotAgain),
                 ),
-              if (onRebook != null)
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: TextButton.icon(
-                    onPressed: onRebook,
-                    icon: const Icon(Icons.event_repeat_outlined),
-                    label: Text(l10n.bookThisSlotAgain),
-                  ),
-                ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );
