@@ -225,6 +225,31 @@ void main() {
       expect(find.text('تفاصيل الطلب'), findsOneWidget);
     });
 
+    testWidgets('my appointments render at 2x text scale', (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'khedma_appointments':
+            '[{"serviceId":"passport-renewal","officeId":"cairo","day":"2027-01-05T00:00:00.000","timeSlot":"10:00","confirmationCode":"424242","cancelledAt":"2026-12-20T09:00:00.000"}]',
+      });
+      tester.view.physicalSize = const Size(720, 1280);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+          child: buildSubject(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('مواعيدي'));
+      await tester.pumpAndSettle();
+
+      // The card stacks a title, three lines, a code, a chip and an action;
+      // at double text size that is where an overflow shows up first.
+      expect(tester.takeException(), isNull);
+      expect(find.text('احجز هذا الموعد مرة أخرى'), findsOneWidget);
+    });
+
     testWidgets('catalogue with category chips at 2x text scale', (
       tester,
     ) async {
