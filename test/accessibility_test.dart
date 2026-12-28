@@ -166,6 +166,46 @@ void main() {
     }
   });
 
+  group('past appointment', () {
+    for (final locale in const [Locale('ar'), Locale('en')]) {
+      testWidgets('meets accessibility guidelines ($locale)', (tester) async {
+        // A date before today, so the card lands in the past section rather
+        // than the upcoming one.
+        final past = DateTime.now().subtract(const Duration(days: 30));
+        final day = DateTime(past.year, past.month, past.day).toIso8601String();
+        SharedPreferences.setMockInitialValues({
+          'khedma_appointments':
+              '[{"serviceId":"passport-renewal","officeId":"cairo","day":"$day","timeSlot":"10:00","confirmationCode":"424242"}]',
+        });
+        final handle = tester.ensureSemantics();
+        await tester.pumpWidget(buildSubject(locale: locale));
+        await tester.pumpAndSettle();
+        await tester.tap(
+          find.byTooltip(
+            locale.languageCode == 'ar' ? 'مواعيدي' : 'My appointments',
+          ),
+        );
+        await tester.pumpAndSettle();
+        await expectAccessible(tester);
+        // A past appointment is history: its seat is gone, so neither the
+        // cancel action nor the rebook action belongs on it.
+        expect(
+          find.text(locale.languageCode == 'ar' ? 'إلغاء الموعد' : 'Cancel'),
+          findsNothing,
+        );
+        expect(
+          find.text(
+            locale.languageCode == 'ar'
+                ? 'احجز هذا الموعد مرة أخرى'
+                : 'Book this slot again',
+          ),
+          findsNothing,
+        );
+        handle.dispose();
+      });
+    }
+  });
+
   group('text scaling', () {
     testWidgets('application form renders at 2x text scale without overflow', (
       tester,
