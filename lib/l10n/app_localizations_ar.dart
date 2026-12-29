@@ -96,6 +96,22 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get keepDraft => 'احتفظ بالمسودة';
+
+  @override
+  String get draftExistsTitle => 'لديك مسودة لهذه الخدمة';
+
+  @override
+  String get continueDraft => 'أكمل المسودة';
+
+  @override
+  String get discardDraft => 'احذف المسودة';
+
+  @override
+  String get discardDraftBody =>
+      'سيتم حذف ما أدخلته في هذه المسودة، ويمكنك البدء من جديد.';
+
+  @override
   String get applyNow => 'ابدأ الطلب';
 
   @override

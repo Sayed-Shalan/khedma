@@ -8,6 +8,13 @@ abstract interface class ApplicationRepository {
   /// Persists the draft locally so a citizen can leave and come back.
   Future<void> saveDraft(ServiceApplication draft);
 
+  /// Removes the saved draft for [serviceId].
+  ///
+  /// A draft is the citizen's own half-finished work, so it is theirs to throw
+  /// away as well as to keep: without this, a draft they no longer want sits
+  /// in front of them on every visit.
+  Future<void> deleteDraft(String serviceId);
+
   /// Submits the application and returns it with a reference number.
   /// Clears the local draft on success and keeps the submitted
   /// application for the tracking screen.

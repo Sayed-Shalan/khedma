@@ -93,6 +93,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get keepDraft => 'Keep the draft';
+
+  @override
+  String get draftExistsTitle => 'You have a draft for this service';
+
+  @override
+  String get continueDraft => 'Continue your draft';
+
+  @override
+  String get discardDraft => 'Discard draft';
+
+  @override
+  String get discardDraftBody =>
+      'What you entered in this draft will be deleted. You can start again from an empty form.';
+
+  @override
   String get applyNow => 'Start application';
 
   @override

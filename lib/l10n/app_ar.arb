@@ -40,6 +40,11 @@
       }
     }
   },
+  "keepDraft": "احتفظ بالمسودة",
+  "draftExistsTitle": "لديك مسودة لهذه الخدمة",
+  "continueDraft": "أكمل المسودة",
+  "discardDraft": "احذف المسودة",
+  "discardDraftBody": "سيتم حذف ما أدخلته في هذه المسودة، ويمكنك البدء من جديد.",
   "applyNow": "ابدأ الطلب",
   "fullNameLabel": "الاسم رباعي",
   "nationalIdLabel": "الرقم القومي",
