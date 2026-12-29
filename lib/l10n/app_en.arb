@@ -40,6 +40,11 @@
       }
     }
   },
+  "keepDraft": "Keep the draft",
+  "draftExistsTitle": "You have a draft for this service",
+  "continueDraft": "Continue your draft",
+  "discardDraft": "Discard draft",
+  "discardDraftBody": "What you entered in this draft will be deleted. You can start again from an empty form.",
   "applyNow": "Start application",
   "fullNameLabel": "Full name (four parts)",
   "nationalIdLabel": "National ID number",

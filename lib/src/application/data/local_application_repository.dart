@@ -47,6 +47,12 @@ class LocalApplicationRepository implements ApplicationRepository {
   }
 
   @override
+  Future<void> deleteDraft(String serviceId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.remove(_draftKey(serviceId));
+  }
+
+  @override
   Future<ServiceApplication> submit(ServiceApplication application) async {
     await Future<void>.delayed(submissionLatency);
     final prefs = await SharedPreferences.getInstance();

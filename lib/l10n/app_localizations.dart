@@ -242,6 +242,36 @@ abstract class AppLocalizations {
   /// **'{amount} جنيه'**
   String currencyEgp(String amount);
 
+  /// No description provided for @keepDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'احتفظ بالمسودة'**
+  String get keepDraft;
+
+  /// No description provided for @draftExistsTitle.
+  ///
+  /// In ar, this message translates to:
+  /// **'لديك مسودة لهذه الخدمة'**
+  String get draftExistsTitle;
+
+  /// No description provided for @continueDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'أكمل المسودة'**
+  String get continueDraft;
+
+  /// No description provided for @discardDraft.
+  ///
+  /// In ar, this message translates to:
+  /// **'احذف المسودة'**
+  String get discardDraft;
+
+  /// No description provided for @discardDraftBody.
+  ///
+  /// In ar, this message translates to:
+  /// **'سيتم حذف ما أدخلته في هذه المسودة، ويمكنك البدء من جديد.'**
+  String get discardDraftBody;
+
   /// No description provided for @applyNow.
   ///
   /// In ar, this message translates to:
