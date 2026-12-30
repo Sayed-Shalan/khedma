@@ -41,6 +41,7 @@
     }
   },
   "keepDraft": "احتفظ بالمسودة",
+  "draftBadge": "مسودة محفوظة",
   "draftExistsTitle": "لديك مسودة لهذه الخدمة",
   "continueDraft": "أكمل المسودة",
   "discardDraft": "احذف المسودة",

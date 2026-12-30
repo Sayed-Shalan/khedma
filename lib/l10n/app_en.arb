@@ -41,6 +41,7 @@
     }
   },
   "keepDraft": "Keep the draft",
+  "draftBadge": "Draft saved",
   "draftExistsTitle": "You have a draft for this service",
   "continueDraft": "Continue your draft",
   "discardDraft": "Discard draft",

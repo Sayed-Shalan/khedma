@@ -248,6 +248,12 @@ abstract class AppLocalizations {
   /// **'احتفظ بالمسودة'**
   String get keepDraft;
 
+  /// No description provided for @draftBadge.
+  ///
+  /// In ar, this message translates to:
+  /// **'مسودة محفوظة'**
+  String get draftBadge;
+
   /// No description provided for @draftExistsTitle.
   ///
   /// In ar, this message translates to:
