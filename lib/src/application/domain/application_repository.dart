@@ -8,6 +8,13 @@ abstract interface class ApplicationRepository {
   /// Persists the draft locally so a citizen can leave and come back.
   Future<void> saveDraft(ServiceApplication draft);
 
+  /// Every saved draft, newest first is not meaningful here: a draft has no
+  /// ordering beyond its service, so the list is unordered.
+  ///
+  /// The catalog needs this to mark the services a citizen already started;
+  /// asking per service would mean a read per card.
+  Future<List<ServiceApplication>> listDrafts();
+
   /// Removes the saved draft for [serviceId].
   ///
   /// A draft is the citizen's own half-finished work, so it is theirs to throw

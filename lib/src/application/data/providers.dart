@@ -18,3 +18,8 @@ final draftProvider = FutureProvider.family<ServiceApplication?, String>((
 ) {
   return ref.watch(applicationRepositoryProvider).loadDraft(serviceId);
 });
+
+/// Every saved draft, for the screens that mark where the citizen left off.
+final draftsProvider = FutureProvider<List<ServiceApplication>>((ref) {
+  return ref.watch(applicationRepositoryProvider).listDrafts();
+});

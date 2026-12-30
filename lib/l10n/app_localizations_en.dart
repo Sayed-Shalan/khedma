@@ -96,6 +96,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepDraft => 'Keep the draft';
 
   @override
+  String get draftBadge => 'Draft saved';
+
+  @override
   String get draftExistsTitle => 'You have a draft for this service';
 
   @override

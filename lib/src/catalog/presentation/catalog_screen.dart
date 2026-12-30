@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:khedma/l10n/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:khedma/l10n/app_localizations.dart';
 
+import '../../application/data/providers.dart';
 import '../../application/presentation/my_applications_screen.dart';
 import '../../core/l10n/locale_controller.dart';
 import '../../appointments/presentation/my_appointments_screen.dart';
@@ -267,18 +268,26 @@ class _CategoryFilters extends ConsumerWidget {
   }
 }
 
-class _ServiceCard extends StatelessWidget {
+class _ServiceCard extends ConsumerWidget {
   const _ServiceCard({required this.service});
 
   final GovService service;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context);
     final name = service.localizedName(locale);
     final fee = formatFee(service, l10n);
     final time = l10n.daysCount(service.processingDays);
+    // A citizen who started this application should be able to see that from
+    // the list, not by opening the service and finding out.
+    final hasDraft =
+        ref
+            .watch(draftsProvider)
+            .valueOrNull
+            ?.any((draft) => draft.serviceId == service.id) ??
+        false;
 
     // The whole card announces itself as one actionable item with the
     // service name, fee and duration, so a screen reader user hears
@@ -293,7 +302,9 @@ class _ServiceCard extends StatelessWidget {
       button: true,
       label:
           '$name. ${l10n.feeLabel}: $fee. '
-          '${l10n.processingTimeLabel}: $time. ${l10n.openServiceHint}',
+          '${l10n.processingTimeLabel}: $time. '
+          '${hasDraft ? '${l10n.draftBadge}. ' : ''}'
+          '${l10n.openServiceHint}',
       onTap: openService,
       child: Card(
         margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
@@ -310,6 +321,14 @@ class _ServiceCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(name, style: Theme.of(context).textTheme.titleMedium),
+                  if (hasDraft) ...[
+                    const SizedBox(height: 4),
+                    Chip(
+                      label: Text(l10n.draftBadge),
+                      visualDensity: VisualDensity.compact,
+                      avatar: const Icon(Icons.edit_note, size: 18),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Row(
                     children: [

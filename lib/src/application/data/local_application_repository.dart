@@ -17,7 +17,7 @@ class LocalApplicationRepository implements ApplicationRepository {
 
   final Duration submissionLatency;
 
-  static String _draftKey(String serviceId) => 'khedma_draft_$serviceId';
+  static String _draftKey(String serviceId) => '$_draftPrefix$serviceId';
 
   static const _submissionsKey = 'khedma_submissions';
 
@@ -44,6 +44,29 @@ class LocalApplicationRepository implements ApplicationRepository {
       _draftKey(draft.serviceId),
       jsonEncode(draft.toJson()),
     );
+  }
+
+  static const _draftPrefix = 'khedma_draft_';
+
+  @override
+  Future<List<ServiceApplication>> listDrafts() async {
+    final prefs = await SharedPreferences.getInstance();
+    final drafts = <ServiceApplication>[];
+    for (final key in prefs.getKeys()) {
+      if (!key.startsWith(_draftPrefix)) continue;
+      final raw = prefs.getString(key);
+      if (raw == null) continue;
+      try {
+        drafts.add(
+          ServiceApplication.fromJson(jsonDecode(raw) as Map<String, dynamic>),
+        );
+      } on FormatException {
+        // A corrupted draft is not worth failing the catalog over; the form
+        // clears it when the citizen opens it.
+        continue;
+      }
+    }
+    return drafts;
   }
 
   @override
