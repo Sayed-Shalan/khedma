@@ -99,6 +99,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get keepDraft => 'احتفظ بالمسودة';
 
   @override
+  String get draftsLabel => 'مسودات لم تُقدَّم بعد';
+
+  @override
   String get draftBadge => 'مسودة محفوظة';
 
   @override

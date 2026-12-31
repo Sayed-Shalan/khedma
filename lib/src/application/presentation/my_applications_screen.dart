@@ -8,6 +8,7 @@ import '../../catalog/domain/gov_service.dart';
 import '../data/providers.dart';
 import '../domain/service_application.dart';
 import 'application_detail_screen.dart';
+import 'application_screen.dart';
 
 /// Loads the citizen's submitted applications.
 final submissionsProvider = FutureProvider<List<ServiceApplication>>((ref) {
@@ -30,15 +31,33 @@ class MyApplicationsScreen extends ConsumerWidget {
       body: submissions.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (error, _) => Center(child: Text('$error')),
-        data: (applications) => applications.isEmpty
-            ? _NoApplications()
-            : ListView.builder(
-                itemCount: applications.length,
-                itemBuilder: (context, index) => _ApplicationCard(
-                  application: applications[index],
-                  service: _findService(catalog, applications[index].serviceId),
+        data: (applications) {
+          final drafts = ref.watch(draftsProvider).valueOrNull ?? const [];
+          if (applications.isEmpty && drafts.isEmpty) {
+            return const _NoApplications();
+          }
+          return ListView(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            children: [
+              // A draft is work the citizen already did. It belongs on the
+              // screen they open to follow up, not only on the service they
+              // started it from.
+              if (drafts.isNotEmpty) ...[
+                _SectionHeader(label: l10n.draftsLabel),
+                for (final draft in drafts)
+                  _DraftRow(
+                    draft: draft,
+                    service: _findService(catalog, draft.serviceId),
+                  ),
+              ],
+              for (final application in applications)
+                _ApplicationCard(
+                  application: application,
+                  service: _findService(catalog, application.serviceId),
                 ),
-              ),
+            ],
+          );
+        },
       ),
     );
   }
@@ -48,6 +67,70 @@ class MyApplicationsScreen extends ConsumerWidget {
       if (service.id == serviceId) return service;
     }
     return null;
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
+      child: Text(label, style: Theme.of(context).textTheme.titleSmall),
+    );
+  }
+}
+
+/// A saved draft, with the one action that makes sense on it.
+class _DraftRow extends ConsumerWidget {
+  const _DraftRow({required this.draft, this.service});
+
+  final ServiceApplication draft;
+  final GovService? service;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context);
+    final name = service?.localizedName(locale) ?? draft.serviceId;
+    return Card(
+      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(name, style: Theme.of(context).textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(draft.fullName),
+            const SizedBox(height: 8),
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: FilledButton(
+                onPressed: service == null
+                    ? null
+                    : () async {
+                        await Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) =>
+                                ApplicationScreen(service: service!),
+                          ),
+                        );
+                        // Submitting clears the draft, so both lists are stale
+                        // when the citizen comes back.
+                        ref.invalidate(draftsProvider);
+                        ref.invalidate(submissionsProvider);
+                      },
+                child: Text(l10n.continueDraft),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
