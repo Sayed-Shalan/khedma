@@ -102,6 +102,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get draftsLabel => 'مسودات لم تُقدَّم بعد';
 
   @override
+  String get recentlyViewed => 'زرتها مؤخرًا';
+
+  @override
   String get draftBadge => 'مسودة محفوظة';
 
   @override
