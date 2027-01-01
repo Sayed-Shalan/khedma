@@ -50,6 +50,7 @@ class CatalogScreen extends ConsumerWidget {
       ),
       body: Column(
         children: [
+          const _RecentServices(),
           const _SearchField(),
           const _CategoryFilters(),
           Expanded(
@@ -63,6 +64,58 @@ class CatalogScreen extends ConsumerWidget {
                       itemBuilder: (context, index) =>
                           _ServiceCard(service: services[index]),
                     ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The services the citizen opened recently, as a row of chips.
+///
+/// Hidden until there is something to show: an empty strip above the search
+/// field would be noise on a first visit.
+class _RecentServices extends ConsumerWidget {
+  const _RecentServices();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final ids = ref.watch(recentServiceIdsProvider).valueOrNull ?? const [];
+    final catalog = ref.watch(catalogProvider).valueOrNull ?? const [];
+    final recent = [
+      for (final id in ids)
+        for (final service in catalog)
+          if (service.id == id) service,
+    ];
+    if (recent.isEmpty) return const SizedBox.shrink();
+    final locale = Localizations.localeOf(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.recentlyViewed, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 4),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                for (final service in recent)
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: 8),
+                    child: ActionChip(
+                      label: Text(service.localizedName(locale)),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ServiceDetailScreen(service: service),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             ),
           ),
         ],
@@ -292,11 +345,18 @@ class _ServiceCard extends ConsumerWidget {
     // The whole card announces itself as one actionable item with the
     // service name, fee and duration, so a screen reader user hears
     // everything in one stop instead of walking the rows.
-    void openService() => Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => ServiceDetailScreen(service: service),
-      ),
-    );
+    Future<void> openService() async {
+      // Remembering the visit is what makes the "recently viewed" row useful
+      // on the next visit.
+      await ref.read(recentServicesStoreProvider).record(service.id);
+      ref.invalidate(recentServiceIdsProvider);
+      if (!context.mounted) return;
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ServiceDetailScreen(service: service),
+        ),
+      );
+    }
 
     return Semantics(
       button: true,

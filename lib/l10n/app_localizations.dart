@@ -254,6 +254,12 @@ abstract class AppLocalizations {
   /// **'مسودات لم تُقدَّم بعد'**
   String get draftsLabel;
 
+  /// No description provided for @recentlyViewed.
+  ///
+  /// In ar, this message translates to:
+  /// **'زرتها مؤخرًا'**
+  String get recentlyViewed;
+
   /// No description provided for @draftBadge.
   ///
   /// In ar, this message translates to:

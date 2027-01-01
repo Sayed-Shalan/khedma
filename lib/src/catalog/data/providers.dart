@@ -4,6 +4,7 @@ import '../domain/gov_service.dart';
 import '../domain/service_category.dart';
 import '../domain/service_repository.dart';
 import 'fake_service_repository.dart';
+import 'recent_services_store.dart';
 
 final serviceRepositoryProvider = Provider<ServiceRepository>((ref) {
   return FakeServiceRepository();
@@ -30,4 +31,13 @@ final catalogProvider = FutureProvider<List<GovService>>((ref) async {
   return services
       .where((service) => service.category == category.key)
       .toList(growable: false);
+});
+
+final recentServicesStoreProvider = Provider<RecentServicesStore>((ref) {
+  return RecentServicesStore();
+});
+
+/// The services the citizen opened most recently, newest first.
+final recentServiceIdsProvider = FutureProvider<List<String>>((ref) {
+  return ref.watch(recentServicesStoreProvider).read();
 });

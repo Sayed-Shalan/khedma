@@ -99,6 +99,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get draftsLabel => 'Drafts not submitted yet';
 
   @override
+  String get recentlyViewed => 'Recently viewed';
+
+  @override
   String get draftBadge => 'Draft saved';
 
   @override
