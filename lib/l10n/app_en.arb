@@ -40,6 +40,12 @@
       }
     }
   },
+  "cancelReasonQuestion": "Why are you cancelling?",
+  "cancelReasonChangedPlan": "My plans changed",
+  "cancelReasonCannotAttend": "I cannot attend",
+  "cancelReasonOther": "Another reason",
+  "cancelledBecause": "Reason: {reason}",
+  "@cancelledBecause": {"placeholders": {"reason": {"type": "String"}}},
   "keepDraft": "Keep the draft",
   "draftsLabel": "Drafts not submitted yet",
   "recentlyViewed": "Recently viewed",

@@ -147,6 +147,47 @@ void main() {
     );
   });
 
+  testWidgets('cancelling asks why and the card keeps the answer', (
+    tester,
+  ) async {
+    var day = DateTime.now().add(const Duration(days: 1));
+    while (day.weekday == DateTime.friday || day.weekday == DateTime.saturday) {
+      day = day.add(const Duration(days: 1));
+    }
+    SharedPreferences.setMockInitialValues({
+      'khedma_appointments': jsonEncode([
+        ServiceAppointment(
+          serviceId: 'national-id',
+          officeId: 'cairo',
+          day: DateTime(day.year, day.month, day.day),
+          timeSlot: '10:00',
+          confirmationCode: '111111',
+          bookedAt: DateTime.now(),
+        ).toJson(),
+      ]),
+    });
+
+    await tester.pumpWidget(buildSubject(locale: const Locale('en')));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Cancel appointment'));
+    await tester.pumpAndSettle();
+
+    // The dialog asks, and the answer is a choice rather than a free-text
+    // field the citizen has to fill in.
+    expect(find.text('Why are you cancelling?'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, 'I cannot attend'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Yes, cancel it'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Reason: I cannot attend'), findsOneWidget);
+    final stored = await LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    ).listAppointments();
+    expect(stored.single.cancellationReason, 'cannotAttend');
+  });
+
   testWidgets('renders English copy in the en locale', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(buildSubject(locale: const Locale('en')));

@@ -40,6 +40,12 @@
       }
     }
   },
+  "cancelReasonQuestion": "لماذا تلغي الموعد؟",
+  "cancelReasonChangedPlan": "تغيّرت خططي",
+  "cancelReasonCannotAttend": "لا أستطيع الحضور",
+  "cancelReasonOther": "سبب آخر",
+  "cancelledBecause": "سبب الإلغاء: {reason}",
+  "@cancelledBecause": {"placeholders": {"reason": {"type": "String"}}},
   "keepDraft": "احتفظ بالمسودة",
   "draftsLabel": "مسودات لم تُقدَّم بعد",
   "recentlyViewed": "زرتها مؤخرًا",

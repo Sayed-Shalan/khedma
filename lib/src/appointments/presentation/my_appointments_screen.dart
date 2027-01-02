@@ -126,27 +126,14 @@ class MyAppointmentsScreen extends ConsumerWidget {
     ServiceAppointment appointment,
   ) async {
     final l10n = AppLocalizations.of(context);
-    final confirmed = await showDialog<bool>(
+    final choice = await showDialog<String>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: Text(l10n.cancelAppointmentTitle),
-        content: Text(l10n.cancelAppointmentBody),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).pop(false),
-            child: Text(l10n.keepAppointment),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(context).pop(true),
-            child: Text(l10n.confirmCancelAppointment),
-          ),
-        ],
-      ),
+      builder: (context) => _CancelDialog(l10n: l10n),
     );
-    if (confirmed != true || !context.mounted) return;
+    if (choice == null || !context.mounted) return;
     final code = appointment.confirmationCode;
     if (code == null) return;
-    await ref.read(appointmentRepositoryProvider).cancel(code);
+    await ref.read(appointmentRepositoryProvider).cancel(code, reason: choice);
     ref.invalidate(appointmentsProvider);
     if (!context.mounted) return;
     ScaffoldMessenger.of(
@@ -169,6 +156,76 @@ class MyAppointmentsScreen extends ConsumerWidget {
       if (service.id == serviceId) return service;
     }
     return null;
+  }
+}
+
+/// The stable codes a cancellation can carry, and how each one reads.
+String _reasonLabel(AppLocalizations l10n, String? code) {
+  return switch (code) {
+    'changedPlan' => l10n.cancelReasonChangedPlan,
+    'cannotAttend' => l10n.cancelReasonCannotAttend,
+    _ => l10n.cancelReasonOther,
+  };
+}
+
+/// Asks why, then confirms the cancellation.
+///
+/// The reason is asked for at the moment the citizen knows it: the office can
+/// use it, and the citizen can see later why they gave the slot up. The
+/// answers include "another reason", so nobody is forced to explain
+/// themselves.
+class _CancelDialog extends StatefulWidget {
+  const _CancelDialog({required this.l10n});
+
+  final AppLocalizations l10n;
+
+  @override
+  State<_CancelDialog> createState() => _CancelDialogState();
+}
+
+class _CancelDialogState extends State<_CancelDialog> {
+  static const _codes = ['changedPlan', 'cannotAttend', 'other'];
+
+  String _reason = _codes.first;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = widget.l10n;
+    return AlertDialog(
+      title: Text(l10n.cancelAppointmentTitle),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l10n.cancelAppointmentBody),
+          const SizedBox(height: 16),
+          Text(l10n.cancelReasonQuestion),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            children: [
+              for (final code in _codes)
+                ChoiceChip(
+                  label: Text(_reasonLabel(l10n, code)),
+                  selected: _reason == code,
+                  onSelected: (_) => setState(() => _reason = code),
+                ),
+            ],
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.keepAppointment),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_reason),
+          child: Text(l10n.confirmCancelAppointment),
+        ),
+      ],
+    );
   }
 }
 
@@ -245,9 +302,24 @@ class _AppointmentCard extends StatelessWidget {
             if (appointment.isCancelled)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
-                child: Chip(
-                  label: Text(l10n.statusCancelled),
-                  visualDensity: VisualDensity.compact,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Chip(
+                      label: Text(l10n.statusCancelled),
+                      visualDensity: VisualDensity.compact,
+                    ),
+                    if (appointment.cancellationReason != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          l10n.cancelledBecause(
+                            _reasonLabel(l10n, appointment.cancellationReason),
+                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                  ],
                 ),
               ),
             if (onCancel != null)
