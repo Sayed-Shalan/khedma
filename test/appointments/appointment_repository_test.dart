@@ -64,6 +64,36 @@ void main() {
     expect(listed.single.confirmationCode, booked.confirmationCode);
   });
 
+  test('cancelling records the reason when the citizen gives one', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    final booked = await repository.book(appointment());
+
+    final cancelled = await repository.cancel(
+      booked.confirmationCode!,
+      reason: 'changedPlan',
+    );
+
+    expect(cancelled?.cancellationReason, 'changedPlan');
+    // The code is stored, not the words, so a language switch reads right.
+    final listed = await repository.listAppointments();
+    expect(listed.single.cancellationReason, 'changedPlan');
+  });
+
+  test('a cancellation with no reason keeps it null', () async {
+    SharedPreferences.setMockInitialValues({});
+    final repository = LocalAppointmentRepository(
+      bookingLatency: Duration.zero,
+    );
+    final booked = await repository.book(appointment());
+
+    final cancelled = await repository.cancel(booked.confirmationCode!);
+
+    expect(cancelled?.cancellationReason, isNull);
+  });
+
   test('cancelling an unknown code changes nothing', () async {
     SharedPreferences.setMockInitialValues({});
     final repository = LocalAppointmentRepository(

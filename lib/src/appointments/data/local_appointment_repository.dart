@@ -69,7 +69,10 @@ class LocalAppointmentRepository implements AppointmentRepository {
   }
 
   @override
-  Future<ServiceAppointment?> cancel(String confirmationCode) async {
+  Future<ServiceAppointment?> cancel(
+    String confirmationCode, {
+    String? reason,
+  }) async {
     final appointments = await listAppointments();
     final index = appointments.indexWhere(
       (a) => a.confirmationCode == confirmationCode,
@@ -77,6 +80,7 @@ class LocalAppointmentRepository implements AppointmentRepository {
     if (index == -1) return null;
     final cancelled = appointments[index].copyWith(
       cancelledAt: () => DateTime.now(),
+      cancellationReason: () => reason,
     );
     final updated = [...appointments];
     updated[index] = cancelled;

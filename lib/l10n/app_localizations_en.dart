@@ -93,6 +93,23 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get cancelReasonQuestion => 'Why are you cancelling?';
+
+  @override
+  String get cancelReasonChangedPlan => 'My plans changed';
+
+  @override
+  String get cancelReasonCannotAttend => 'I cannot attend';
+
+  @override
+  String get cancelReasonOther => 'Another reason';
+
+  @override
+  String cancelledBecause(String reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
   String get keepDraft => 'Keep the draft';
 
   @override

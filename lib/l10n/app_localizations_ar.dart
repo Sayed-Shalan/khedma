@@ -96,6 +96,23 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get cancelReasonQuestion => 'لماذا تلغي الموعد؟';
+
+  @override
+  String get cancelReasonChangedPlan => 'تغيّرت خططي';
+
+  @override
+  String get cancelReasonCannotAttend => 'لا أستطيع الحضور';
+
+  @override
+  String get cancelReasonOther => 'سبب آخر';
+
+  @override
+  String cancelledBecause(String reason) {
+    return 'سبب الإلغاء: $reason';
+  }
+
+  @override
   String get keepDraft => 'احتفظ بالمسودة';
 
   @override

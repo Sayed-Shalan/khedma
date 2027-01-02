@@ -11,6 +11,7 @@ final class ServiceAppointment {
     this.confirmationCode,
     this.bookedAt,
     this.cancelledAt,
+    this.cancellationReason,
   });
 
   final String serviceId;
@@ -28,6 +29,11 @@ final class ServiceAppointment {
   /// When the citizen cancelled; null while the appointment stands.
   final DateTime? cancelledAt;
 
+  /// Why they cancelled, as a stable code (`changedPlan`, `cannotAttend`,
+  /// `other`). The UI localizes it, so the stored value survives a language
+  /// switch.
+  final String? cancellationReason;
+
   bool get isCancelled => cancelledAt != null;
 
   static const officeIds = ['cairo', 'giza', 'alexandria'];
@@ -37,6 +43,7 @@ final class ServiceAppointment {
     String? Function()? confirmationCode,
     DateTime? Function()? bookedAt,
     DateTime? Function()? cancelledAt,
+    String? Function()? cancellationReason,
   }) {
     return ServiceAppointment(
       serviceId: serviceId,
@@ -48,6 +55,9 @@ final class ServiceAppointment {
           : this.confirmationCode,
       bookedAt: bookedAt != null ? bookedAt() : this.bookedAt,
       cancelledAt: cancelledAt != null ? cancelledAt() : this.cancelledAt,
+      cancellationReason: cancellationReason != null
+          ? cancellationReason()
+          : this.cancellationReason,
     );
   }
 
@@ -59,6 +69,7 @@ final class ServiceAppointment {
     if (confirmationCode != null) 'confirmationCode': confirmationCode,
     if (bookedAt != null) 'bookedAt': bookedAt!.toIso8601String(),
     if (cancelledAt != null) 'cancelledAt': cancelledAt!.toIso8601String(),
+    if (cancellationReason != null) 'cancellationReason': cancellationReason,
   };
 
   factory ServiceAppointment.fromJson(Map<String, dynamic> json) {
@@ -74,6 +85,7 @@ final class ServiceAppointment {
       cancelledAt: json['cancelledAt'] == null
           ? null
           : DateTime.parse(json['cancelledAt'] as String),
+      cancellationReason: json['cancellationReason'] as String?,
     );
   }
 }

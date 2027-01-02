@@ -242,6 +242,36 @@ abstract class AppLocalizations {
   /// **'{amount} جنيه'**
   String currencyEgp(String amount);
 
+  /// No description provided for @cancelReasonQuestion.
+  ///
+  /// In ar, this message translates to:
+  /// **'لماذا تلغي الموعد؟'**
+  String get cancelReasonQuestion;
+
+  /// No description provided for @cancelReasonChangedPlan.
+  ///
+  /// In ar, this message translates to:
+  /// **'تغيّرت خططي'**
+  String get cancelReasonChangedPlan;
+
+  /// No description provided for @cancelReasonCannotAttend.
+  ///
+  /// In ar, this message translates to:
+  /// **'لا أستطيع الحضور'**
+  String get cancelReasonCannotAttend;
+
+  /// No description provided for @cancelReasonOther.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب آخر'**
+  String get cancelReasonOther;
+
+  /// No description provided for @cancelledBecause.
+  ///
+  /// In ar, this message translates to:
+  /// **'سبب الإلغاء: {reason}'**
+  String cancelledBecause(String reason);
+
   /// No description provided for @keepDraft.
   ///
   /// In ar, this message translates to:
